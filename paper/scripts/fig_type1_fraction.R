@@ -2,8 +2,8 @@
 # fig_type1_fraction.R
 #
 # SUPPORTS: Equation (43) (\label{eq:shift_fraction}), Figure 4
-#           (\label{fig:type1_fraction}) and Section 5.5.3 ("Dependence on
-#           the Total Sample Size") of the paper.
+#           (\label{fig:type1_fraction}) and Section 5.5.4 ("Dependence on
+#           the Total Sample Size and Accuracy of the Plug-ins") of the paper.
 #
 # WHAT THIS SCRIPT DOES
 #   Type I error of the pooled confirmatory tests under the null, for total
