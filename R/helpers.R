@@ -28,21 +28,61 @@ calc_pi <- function(p, q, phi) {
   return(pi)
 }
 
-#' Calculate Utility Scores from Trade-off Ratio
-#' 
-#' Computes utility scores u = (u1, u2, u3, u4) based on the trade-off ratio
-#' r = delta/d, which represents the relative importance of efficacy vs safety.
-#' 
-#' @param r Trade-off ratio (delta/d), must be positive
-#' @return Vector of utility scores (u1, u2, u3, u4)
-#'         u1 = 1 (response & no AE)
-#'         u2 = 1/(1+r) (response & AE)
-#'         u3 = r/(1+r) (no response & no AE)
-#'         u4 = 0 (no response & AE)
+#' Calculate Utility Scores from the Trade-off Ratio and the Interaction
+#'
+#' Computes the margin-based utility scores u = (u1, u2, u3, u4) from the
+#' trade-off ratio r = delta/d and the interaction eta. The margins set the
+#' ratio u3/u2 = r and the interaction sets the total u2 + u3 = 1 - eta.
+#'
+#' Under additive independence (`eta = 0`) the scores are
+#' u = (1, 1/(1+r), r/(1+r), 0). With an interaction they are
+#' u = (1, (1-eta)/(1+r), r(1-eta)/(1+r), 0). For example, delta = 0.10 and
+#' d = 0.15 give u = (1, 0.6, 0.4, 0) at eta = 0 and (1, 0.48, 0.32, 0) at
+#' eta = 0.2.
+#'
+#' @param r Trade-off ratio delta/d, must be positive.
+#' @param eta Interaction: the utility of a response without the adverse event
+#'   beyond the sum of the pure gains, eta = 1 - (u2 + u3). Default 0
+#'   (additive independence). Must lie in \[-min(r, 1/r), 1\], the range in
+#'   which every score lies between u4 = 0 and u1 = 1.
+#' @return Vector of utility scores (u1, u2, u3, u4) for the outcomes
+#'   (response, no AE), (response, AE), (no response, no AE),
+#'   (no response, AE).
+#' @examples
+#' calc_utility(0.10 / 0.15)             # (1, 0.6, 0.4, 0)
+#' calc_utility(0.10 / 0.15, eta = 0.2)  # (1, 0.48, 0.32, 0)
 #' @export
-calc_utility <- function(r) {
-  if (r <= 0) stop("r must be positive")
-  c(1, 1/(1+r), r/(1+r), 0)
+calc_utility <- function(r, eta = 0) {
+  if (!is.numeric(r) || length(r) != 1 || !is.finite(r) || r <= 0) {
+    stop("r must be a positive number")
+  }
+  if (!is.numeric(eta) || length(eta) != 1 || !is.finite(eta)) {
+    stop("eta must be a finite number")
+  }
+  eta_min <- -min(r, 1 / r)
+  if (eta > 1 || eta < eta_min - 1e-12) {
+    stop(sprintf(paste0("eta = %g is outside [%.4f, 1]: a score would fall ",
+                        "outside [0, 1]."), eta, eta_min))
+  }
+  c(1, (1 - eta) / (1 + r), r * (1 - eta) / (1 + r), 0)
+}
+
+#' Integer Lattice Denominator for Utility Scores
+#'
+#' The exact calculations put the scores on the integer lattice `u * den`.
+#' Returns `den` if `u * den` is integral, otherwise the first of 100, 1000,
+#' 10000 and then 1, 2, ..., 1000 that is, or `NA` if none is.
+#'
+#' @param u Utility scores (length 4).
+#' @param den Preferred denominator.
+#' @return An integer denominator, or `NA`.
+#' @keywords internal
+#' @noRd
+.lattice_den <- function(u, den = 10) {
+  for (k in unique(c(den, 10^(2:4), seq_len(1000)))) {
+    if (max(abs(u * k - round(u * k))) < 1e-8) return(k)
+  }
+  NA_integer_
 }
 
 #' Calculate Mean and Variance of Utility Score
@@ -52,7 +92,7 @@ calc_utility <- function(r) {
 #' @param pi Joint probabilities (length 4)
 #' @param u Utility scores (length 4)
 #' @return List with:
-#'   - mu: Expected utility E[U]
+#'   - mu: Expected utility E(U)
 #'   - sigma2: Variance Var(U)
 #' @export
 calc_utility_moments <- function(pi, u) {
@@ -65,13 +105,9 @@ calc_utility_moments <- function(pi, u) {
 #'
 #' @param p Success probability
 #' @param n Sample size
-#' @return Vector of probabilities P(X=0), P(X=1), ..., P(X=n)
-#' @keywords internal
-#' Compute PMF of Sum for Binomial (special case of multinomial)
-#'
-#' @param p Success probability
-#' @param n Sample size
 #' @return PMF vector of length (n + 1) where pmf[k+1] = P(X = k)
+#' @keywords internal
+#' @noRd
 compute_pmf_binomial <- function(p, n) {
   dbinom(0:n, size = n, prob = p)
 }

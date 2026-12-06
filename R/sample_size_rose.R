@@ -116,8 +116,11 @@ calc_sample_size_rose_approx <- function(pL, delta,
 #' @param alpha_L Target PCS for Scenario L (default 0.8)
 #' @param alpha_H Target PCS for Scenario H (default 0.8)
 #' @param max_n Maximum sample size to search (default 200)
-#' @param buffer Buffer below approximate n (default 10)
+#' @param buffer Optional. If given, the search starts at
+#'   `max(n_min, n_approx - buffer)`, which can miss a smaller n because the
+#'   PCS is not monotone in n. The default NULL searches from `n_min`.
 #' @param verbose Print progress (default FALSE)
+#' @param n_min Smallest sample size searched (default 2)
 #'
 #' @return List with same structure as ROSE approximate, plus:
 #'   - method: "rose_exact"
@@ -133,8 +136,9 @@ calc_sample_size_rose_approx <- function(pL, delta,
 calc_sample_size_rose_exact <- function(pL, delta,
                                         alpha_L = 0.8, alpha_H = 0.8,
                                         max_n = 200,
-                                        buffer = 10,
-                                        verbose = FALSE) {
+                                        buffer = NULL,
+                                        verbose = FALSE,
+                                        n_min = 2) {
   
   # Input validation
   if (!is.numeric(pL) || pL <= 0 || pL >= 1) {
@@ -159,7 +163,8 @@ calc_sample_size_rose_exact <- function(pL, delta,
   z_1_alpha_H <- qnorm(1 - alpha_H)
   n_approx <- ceiling(((z_alpha_L * sqrt(v_L) - z_1_alpha_H * sqrt(v_H)) / delta)^2)
   
-  min_search <- max(5, n_approx - buffer)
+  min_search <- as.integer(n_min)
+  if (!is.null(buffer)) min_search <- max(min_search, n_approx - buffer)
   
   if (verbose) {
     cat(sprintf("Approximate n = %d, searching [%d, %d]...\n", 
@@ -183,30 +188,15 @@ calc_sample_size_rose_exact <- function(pL, delta,
     pmf_H_SL <- compute_pmf_binomial(pH_L, n)
     
     # Difference PMF for binomial case
-    pmf_diff_SL <- rep(0, 2*n + 1)
     offset <- n + 1
-    
-    for (x_L in 0:n) {
-      for (x_H in 0:n) {
-        d <- x_H - x_L
-        pmf_diff_SL[d + offset] <- pmf_diff_SL[d + offset] + 
-          pmf_L_SL[x_L + 1] * pmf_H_SL[x_H + 1]
-      }
-    }
+    pmf_diff_SL <- compute_pmf_diff_nested(pmf_L_SL, pmf_H_SL, n)
     cdf_SL <- cumsum(pmf_diff_SL)
     
     # Scenario H: compute PMF of difference
     pmf_L_SH <- compute_pmf_binomial(pL_H, n)
     pmf_H_SH <- compute_pmf_binomial(pH_H, n)
     
-    pmf_diff_SH <- rep(0, 2*n + 1)
-    for (x_L in 0:n) {
-      for (x_H in 0:n) {
-        d <- x_H - x_L
-        pmf_diff_SH[d + offset] <- pmf_diff_SH[d + offset] + 
-          pmf_L_SH[x_L + 1] * pmf_H_SH[x_H + 1]
-      }
-    }
+    pmf_diff_SH <- compute_pmf_diff_nested(pmf_L_SH, pmf_H_SH, n)
     cdf_SH <- cumsum(pmf_diff_SH)
     
     # Find quantiles (in count difference scale)

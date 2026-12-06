@@ -1,0 +1,155 @@
+Loaded dose_opt_core.R - version 1.1.0 (2026-11-23) 
+
+Recomputing 48 designs (exact search from n = 2 upward) ...
+done in 7.8 s
+
+================================================================================================================ 
+TABLE 5 -- recomputed
+================================================================================================================ 
+aL/aH    p    q delta   phi |    n  PCS_L  PCS_H |    n  PCS_L  PCS_H |    n  PCS_L  PCS_H |    n  PCS_L  PCS_H
+                            |    Util. Approx.     |    Util. Exact       |    ROSE Approx.      |    ROSE Exact       
+---------------------------------------------------------------------------------------------------------------- 
+  0.7  0.3  0.5  0.10  -0.2 |   14  0.720  0.683 |   17  0.736  0.705 |   44  0.720  0.682 |   47  0.713  0.702
+  0.7  0.3  0.5  0.10   0.0 |   17  0.715  0.686 |   20  0.729  0.703 |   44  0.720  0.682 |   47  0.713  0.702
+  0.7  0.3  0.5  0.10   0.2 |   21  0.716  0.692 |   23  0.724  0.702 |   44  0.720  0.682 |   47  0.713  0.702
+  0.7  0.3  0.7  0.10  -0.2 |   14  0.722  0.688 |   16  0.732  0.703 |   44  0.720  0.682 |   47  0.713  0.702
+  0.7  0.3  0.7  0.10   0.0 |   17  0.717  0.691 |   19  0.726  0.703 |   44  0.720  0.682 |   47  0.713  0.702
+  0.7  0.3  0.7  0.10   0.2 |   20  0.713  0.693 |   22  0.721  0.703 |   44  0.720  0.682 |   47  0.713  0.702
+  0.7  0.3  0.5  0.15  -0.2 |    9  0.768  0.635 |   15  0.800  0.709 |   19  0.703  0.704 |   19  0.703  0.704
+  0.7  0.3  0.5  0.15   0.0 |   11  0.754  0.648 |   17  0.783  0.707 |   19  0.703  0.704 |   19  0.703  0.704
+  0.7  0.3  0.5  0.15   0.2 |   13  0.744  0.656 |   19  0.771  0.705 |   19  0.703  0.704 |   19  0.703  0.704
+  0.7  0.3  0.7  0.15  -0.2 |    8  0.765  0.625 |   14  0.797  0.709 |   19  0.703  0.704 |   19  0.703  0.704
+  0.7  0.3  0.7  0.15   0.0 |   10  0.751  0.642 |   16  0.781  0.708 |   19  0.703  0.704 |   19  0.703  0.704
+  0.7  0.3  0.7  0.15   0.2 |   12  0.742  0.654 |   18  0.769  0.707 |   19  0.703  0.704 |   19  0.703  0.704
+  0.7  0.5  0.5  0.10  -0.2 |   16  0.718  0.681 |   20  0.737  0.705 |   55  0.683  0.719 |   65  0.730  0.703
+  0.7  0.5  0.5  0.10   0.0 |   20  0.717  0.687 |   23  0.729  0.701 |   55  0.683  0.719 |   65  0.730  0.703
+  0.7  0.5  0.5  0.10   0.2 |   24  0.716  0.690 |   27  0.726  0.702 |   55  0.683  0.719 |   65  0.730  0.703
+  0.7  0.5  0.7  0.10  -0.2 |   16  0.719  0.685 |   19  0.734  0.703 |   55  0.683  0.719 |   65  0.730  0.703
+  0.7  0.5  0.7  0.10   0.0 |   19  0.714  0.686 |   22  0.726  0.701 |   55  0.683  0.719 |   65  0.730  0.703
+  0.7  0.5  0.7  0.10   0.2 |   23  0.713  0.691 |   26  0.724  0.704 |   55  0.683  0.719 |   65  0.730  0.703
+  0.7  0.5  0.5  0.15  -0.2 |   10  0.764  0.641 |   16  0.794  0.705 |   24  0.667  0.734 |   30  0.741  0.703
+  0.7  0.5  0.5  0.15   0.0 |   12  0.749  0.649 |   18  0.777  0.701 |   24  0.667  0.734 |   30  0.741  0.703
+  0.7  0.5  0.5  0.15   0.2 |   15  0.744  0.662 |   21  0.769  0.704 |   24  0.667  0.734 |   30  0.741  0.703
+  0.7  0.5  0.7  0.15  -0.2 |   10  0.766  0.647 |   15  0.792  0.704 |   24  0.667  0.734 |   30  0.741  0.703
+  0.7  0.5  0.7  0.15   0.0 |   12  0.752  0.655 |   17  0.775  0.701 |   24  0.667  0.734 |   30  0.741  0.703
+  0.7  0.5  0.7  0.15   0.2 |   14  0.742  0.661 |   20  0.767  0.706 |   24  0.667  0.734 |   30  0.741  0.703
+  0.8  0.3  0.5  0.10  -0.2 |   36  0.810  0.796 |   38  0.815  0.803 |  112  0.789  0.812 |  122  0.818  0.802
+  0.8  0.3  0.5  0.10   0.0 |   44  0.807  0.796 |   46  0.812  0.802 |  112  0.789  0.812 |  122  0.818  0.802
+  0.8  0.3  0.5  0.10   0.2 |   52  0.805  0.797 |   54  0.809  0.801 |  112  0.789  0.812 |  122  0.818  0.802
+  0.8  0.3  0.7  0.10  -0.2 |   34  0.805  0.795 |   36  0.811  0.803 |  112  0.789  0.812 |  122  0.818  0.802
+  0.8  0.3  0.7  0.10   0.0 |   42  0.803  0.798 |   43  0.806  0.801 |  112  0.789  0.812 |  122  0.818  0.802
+  0.8  0.3  0.7  0.10   0.2 |   50  0.802  0.800 |   51  0.804  0.802 |  112  0.789  0.812 |  122  0.818  0.802
+  0.8  0.3  0.5  0.15  -0.2 |   22  0.831  0.767 |   28  0.853  0.803 |   48  0.782  0.822 |   54  0.828  0.801
+  0.8  0.3  0.5  0.15   0.0 |   28  0.826  0.778 |   33  0.842  0.801 |   48  0.782  0.822 |   54  0.828  0.801
+  0.8  0.3  0.5  0.15   0.2 |   33  0.820  0.781 |   38  0.834  0.800 |   48  0.782  0.822 |   54  0.828  0.801
+  0.8  0.3  0.7  0.15  -0.2 |   21  0.830  0.771 |   26  0.849  0.804 |   48  0.782  0.822 |   54  0.828  0.801
+  0.8  0.3  0.7  0.15   0.0 |   26  0.822  0.779 |   31  0.838  0.804 |   48  0.782  0.822 |   54  0.828  0.801
+  0.8  0.3  0.7  0.15   0.2 |   31  0.816  0.783 |   35  0.828  0.801 |   48  0.782  0.822 |   54  0.828  0.801
+  0.8  0.5  0.5  0.10  -0.2 |   42  0.811  0.793 |   45  0.819  0.802 |  141  0.814  0.787 |  147  0.809  0.802
+  0.8  0.5  0.5  0.10   0.0 |   51  0.809  0.793 |   54  0.815  0.801 |  141  0.814  0.787 |  147  0.809  0.802
+  0.8  0.5  0.5  0.10   0.2 |   60  0.807  0.794 |   64  0.814  0.802 |  141  0.814  0.787 |  147  0.809  0.802
+  0.8  0.5  0.7  0.10  -0.2 |   41  0.810  0.795 |   43  0.815  0.801 |  141  0.814  0.787 |  147  0.809  0.802
+  0.8  0.5  0.7  0.10   0.0 |   49  0.806  0.794 |   52  0.812  0.802 |  141  0.814  0.787 |  147  0.809  0.802
+  0.8  0.5  0.7  0.10   0.2 |   58  0.805  0.796 |   60  0.809  0.800 |  141  0.814  0.787 |  147  0.809  0.802
+  0.8  0.5  0.5  0.15  -0.2 |   25  0.832  0.769 |   31  0.852  0.801 |   62  0.790  0.811 |   69  0.825  0.801
+  0.8  0.5  0.5  0.15   0.0 |   31  0.825  0.775 |   38  0.845  0.803 |   62  0.790  0.811 |   69  0.825  0.801
+  0.8  0.5  0.5  0.15   0.2 |   37  0.821  0.778 |   44  0.838  0.802 |   62  0.790  0.811 |   69  0.825  0.801
+  0.8  0.5  0.7  0.15  -0.2 |   24  0.831  0.773 |   29  0.848  0.801 |   62  0.790  0.811 |   69  0.825  0.801
+  0.8  0.5  0.7  0.15   0.0 |   30  0.825  0.780 |   35  0.840  0.802 |   62  0.790  0.811 |   69  0.825  0.801
+  0.8  0.5  0.7  0.15   0.2 |   36  0.821  0.785 |   41  0.834  0.803 |   62  0.790  0.811 |   69  0.825  0.801
+================================================================================================================ 
+
+CHECK 1 -- every cell of Table 4 and Table S2 against the manuscript
+  util n     48/48 agree (max |diff| = 0.00000)
+  util PCS_L 48/48 agree (max |diff| = 0.00050)
+  util PCS_H 48/48 agree (max |diff| = 0.00049)
+  exact n    48/48 agree (max |diff| = 0.00000)
+  exact PCS_L 48/48 agree (max |diff| = 0.00050)
+  exact PCS_H 48/48 agree (max |diff| = 0.00050)
+  ROSE ap n  48/48 agree (max |diff| = 0.00000)
+  ROSE ap PCS_L 48/48 agree (max |diff| = 0.00046)
+  ROSE ap PCS_H 48/48 agree (max |diff| = 0.00042)
+  ROSE ex n  48/48 agree (max |diff| = 0.00000)
+  ROSE ex PCS_L 48/48 agree (max |diff| = 0.00048)
+  ROSE ex PCS_H 48/48 agree (max |diff| = 0.00030)
+
+  => 0 disagreements over 576 cells
+
+CHECK 2 -- Supplement S2, ROSE design as a special case
+  [ok] v(S_L)                                                     recomputed 0.4800, expected 0.4800
+  [ok] v(S_H)                                                     recomputed 0.4275, expected 0.4275
+  [ok] n per arm                                                  recomputed 58, expected 58
+  [ok] lambda_u* at n = 58                                        recomputed 0.0777, expected 0.0777
+
+CHECK 3 -- Section 5.2, attained PCS of the exact method
+  [ok] exact PCS_L range at target 0.70                           recomputed 0.7212, 0.7996, expected 0.7210, 0.8000
+  [ok] exact PCS_H range at target 0.70                           recomputed 0.7006, 0.7090, expected 0.7010, 0.7090
+  [ok] exact PCS_L range at target 0.80                           recomputed 0.8042, 0.8529, expected 0.8040, 0.8530
+  [ok] exact PCS_H range at target 0.80                           recomputed 0.8004, 0.8044, expected 0.8000, 0.8040
+  [--] exact designs meeting BOTH targets                         48 of 48
+  [ok] smallest exact margin over target, 48 utility + 8 ROSE designs recomputed 0.00038, expected 0.00040
+
+CHECK 3b -- Section 5.2, simulation check of the exact PCS
+  [--] simulated trials                                           1,000,000 per scenario, 15 s on 3 worker(s)
+  [ok] largest |simulated - exact PCS| in Monte Carlo SEs (96)    3.30
+  [--] largest |simulated - exact PCS|                            0.0015
+  [--] estimates more than one MC SE below the target             0 of 96
+
+CHECK 4 -- Section 5.2, optimism of the normal approximation
+  [ok] scenarios with attained PCS_H below target (of 48)         recomputed 48, expected 48
+       borderline: alpha=0.8 p=0.3 q=0.7 delta=0.10 phi=+0.2 -> PCS_H = 0.79960 (prints as 0.800)
+  [ok] approx n range, delta = 0.10                               recomputed 14, 60, expected 14, 60
+  [ok] approx PCS_H range, delta = 0.10                           recomputed 0.6814, 0.7996, expected 0.6810, 0.8000
+  [ok] smallest approx n, delta = d = 0.15                        recomputed 8, expected 8
+  [ok] smallest approx PCS_H, delta = 0.15                        recomputed 0.6245, expected 0.6250
+  [ok] smallest ROSE approx attained PCS                          recomputed 0.6673, expected 0.6670
+
+CHECK 5 -- Section 5.2, price of the exact method
+  [ok] increment range, all 48 designs                            recomputed 0.0200, 0.7500, expected 0.0200, 0.7500
+  [ok] median increment                                           recomputed 0.1716, expected 0.1700
+  [ok] ROSE increment at alpha = 0.8, n > 100 per arm             recomputed 0.0426, 0.0893, expected 0.0400, 0.0900
+  [--]   (all four ROSE designs at alpha = 0.8, for reference)    4.3% to 12.5%
+
+CHECK 6 -- Section 5.2, the lattice explanation of the shortfall
+  [--] approx lambda_u* when delta = d = 0.15                     0.0002 to 0.0047
+  [--] first lattice cell 1/(2n) for those designs                0.0333 to 0.0625
+  [ok] lambda_u* inside the first lattice cell in all of them    
+  [ok] lambda_u = 0 attains the exact design's PCS (Sec. S5)      48 of 48
+  [--]   midpoint convention happens to return lambda_u = 0 in    32 of 48 (rest report the equivalent cut 2/(10n))
+
+CHECK 6b -- Section 5.2, ties and the continuity correction
+  [ok] lattice spacing times n, delta = 0.10 and delta = d        recomputed 5, 2, expected 5, 2
+  [ok] lambda_u* inside the first lattice cell                    48 of 48
+  [ok] max |nominal PCS_H - target| at (n, lambda_u*)             recomputed 0.0e+00, expected 0.0e+00
+  [ok] tie probability under S_H, range over 48 designs           recomputed 0.013, 0.157, expected 0.010, 0.160
+  [ok] max |normal at cell midpoint - exact attained PCS|         recomputed 0.0017, expected: within 0.002
+
+CHECK 6c -- randomized ties (not stated in the paper)
+  [ok] exact n saved per arm by randomized ties, delta = d        recomputed 1, 7, expected 1, 7
+  [ok] exact n saved per arm by randomized ties, delta = 0.10     recomputed 0, 4, expected 0, 4
+
+CHECK 7 -- Supplement S2, decomposition of the utility-vs-ROSE efficiency gain
+  [ok] variance factor, utility                                   recomputed 0.881, expected 0.881
+  [ok] variance factor, ROSE                                      recomputed 1.578, expected 1.578
+  [ok] variance reduction                                         recomputed 0.442, expected 0.440
+  [ok] separation, utility (2 delta/(1+r))                        recomputed 0.120, expected 0.120
+  [ok] separation, ROSE (delta)                                   recomputed 0.100, expected 0.100
+  [ok] separation reduction                                       recomputed 0.306, expected 0.310
+  [ok] product of the two factors                                 recomputed 0.388, expected 0.388
+  [ok] ratio of approximate n (44/112)                            recomputed 0.393, expected 0.393
+  [ok] ratio of exact n (46/122)                                  recomputed 0.377, expected 0.377
+  [--] the four sample sizes quoted                               44 and 112 (approx), 46 and 122 (exact)
+
+CHECK 8 -- no cushion for patient attrition (not stated in the paper)
+  [ok] PCS_H at n = 46                                            recomputed 0.8021, expected 0.8020
+  [ok] PCS_H at n = 44 (2 lost)                                   recomputed 0.7965, expected 0.7960
+  [ok] PCS_H at n = 39 (15% lost)                                 recomputed 0.7813, expected 0.7810
+
+CHECK 9 -- Section 5.2, effects of the design inputs on sample size
+  [ok] exact n at p=.3 q=.5 d=.10 phi=0 a=.8 vs delta=.15         recomputed 46, 33, expected 46, 33
+  [ok] exact n at phi = -0.2 and +0.2 (p=.3, delta=.10, a=.8, q=.5) recomputed 38, 54, expected 38, 54
+  [--] utility exact n across phi vs ROSE, p=.3 q=.5 d=.10 a=.8   38-54 vs ROSE 122 (56%-69% fewer)
+
+================================================================================================================ 
+Tables 4 and S2: 0 disagreements with the paper.
+================================================================================================================ 

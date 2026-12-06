@@ -5,6 +5,8 @@ export(calc_pi)
 export(calc_utility)
 export(calc_utility_moments)
 export(calc_attained_pcs)
+export(phi_bounds)
+export(estimate_params)
 
 # Sample size - utility-based
 export(calc_sample_size_utility_approx)
@@ -20,6 +22,7 @@ export(compute_pmf_diff_unified)
 
 # Analytical bias and Type I error
 export(calc_analytical_bias)
+export(calc_analytical_bias_nonnull)
 export(calc_analytical_type1_error)
 
 # Simulation
@@ -33,5 +36,5 @@ S3method(print, dose_design)
 S3method(print, rose_design)
 
 # Imports
-importFrom(stats, dbinom, pbinom, pnorm, qnorm, rbinom, rexp, rnorm,
+importFrom(stats, dbinom, dnorm, pbinom, pnorm, qnorm, rbinom, rexp, rnorm,
            runif, sd, setNames, var, vcov, coef)

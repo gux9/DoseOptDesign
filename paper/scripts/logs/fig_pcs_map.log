@@ -1,0 +1,11 @@
+design                          n  tab     PCS_L       map     PCS_H    recomp
+p=0.3 q=0.5 delta=0.10         46   46    0.8115    0.8115    0.8021    0.8021  [ok]
+p=0.3 q=0.5 delta=0.15         33   33    0.8418    0.8418    0.8015    0.8015  [ok]
+p=0.5 q=0.7 delta=0.10         52   52    0.8124    0.8124    0.8019    0.8019  [ok]
+
+Section 5.3 numbers
+  p=0.3 q=0.5 delta=0.10 n=46: PCS >= 0.787 wherever |true utility difference| >= 0.060; Pr(select H) on the equal-utility line 0.487-0.489
+  p=0.3 q=0.5 delta=0.15 n=33: PCS >= 0.786 wherever |true utility difference| >= 0.075; Pr(select H) on the equal-utility line 0.462-0.464
+  p=0.5 q=0.7 delta=0.10 n=52: PCS >= 0.802 wherever |true utility difference| >= 0.060; Pr(select H) on the equal-utility line 0.487-0.489
+
+wrote /home/user/DoseOptimizationPaper/figures/fig_pcs_map.pdf 

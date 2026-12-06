@@ -22,12 +22,13 @@
 #' @param lambda_u Selection threshold; Dose H is selected when
 #'   `Ubar_H - Ubar_L > lambda_u`.
 #' @param den Denominator used to place the utility scores on an integer
-#'   lattice, as in [calc_sample_size_utility_exact()]. Default 10.
+#'   lattice, as in [calc_sample_size_utility_exact()]. Default 10. If
+#'   `u * den` is not integral, 100, 1000, 10000 and then 1, 2, ..., 1000 are
+#'   tried in turn; the attained PCS does not depend on the choice.
 #'
 #' @return A list with `PCS_L` and `PCS_H`, the exact attained probabilities of
 #'   correct selection under Scenarios L and H. Both are `NA` (with a warning)
-#'   if `u * den` is not integral, since the lattice representation is then
-#'   inexact.
+#'   if no denominator up to 1000 makes `u * den` integral.
 #'
 #' @examples
 #' pi_L_SL <- calc_pi(0.3, 0.5, 0)
@@ -48,25 +49,20 @@ calc_attained_pcs <- function(pi_L_SL, pi_H_SL, pi_L_SH, pi_H_SH,
   # ROSE (u = (1, 1, 0, 0)) needs no scaling; keeps the lattice small.
   if (isTRUE(all.equal(as.numeric(u), c(1, 1, 0, 0)))) den <- 1
 
-  u_int <- round(u * den)
-  if (max(abs(u * den - u_int)) > 1e-9) {
-    warning("u * den is not integral; the attained PCS cannot be computed on ",
-            "this lattice. Increase 'den' (e.g. den = 100) or supply utility ",
-            "scores with at most log10(den) decimal places.")
+  # Scores such as (1, 0.48, 0.32, 0), from an interaction, need den = 100.
+  den <- .lattice_den(u, den)
+  if (is.na(den)) {
+    warning("u * den is not integral for any den up to 1000; the attained PCS ",
+            "cannot be computed on an integer lattice. Round the utility ",
+            "scores, e.g. u = round(u, 2).")
     return(list(PCS_L = NA_real_, PCS_H = NA_real_))
   }
+  u_int <- round(u * den)
 
   max_S <- n * max(u_int)
 
-  pmf_diff_SL <- compute_pmf_diff_unified(
-    compute_pmf_S(pi_L_SL, u_int, n), compute_pmf_S(pi_H_SL, u_int, n),
-    max_S = max_S, method = "nested", validate = FALSE)
-  pmf_diff_SH <- compute_pmf_diff_unified(
-    compute_pmf_S(pi_L_SH, u_int, n), compute_pmf_S(pi_H_SH, u_int, n),
-    max_S = max_S, method = "nested", validate = FALSE)
-
-  cdf_SL <- cumsum(pmf_diff_SL)
-  cdf_SH <- cumsum(pmf_diff_SH)
+  cdf_SL <- .cdf_diff(pi_L_SL, pi_H_SL, u_int, n)
+  cdf_SH <- .cdf_diff(pi_L_SH, pi_H_SH, u_int, n)
   offset <- max_S + 1
 
   # The difference S_H - S_L is supported on the integers -max_S .. max_S.

@@ -1,0 +1,54 @@
+Loaded dose_opt_core.R - version 1.1.0 (2026-11-23) 
+
+============================================================================================ 
+TABLE 4 -- recomputed.  Values below the 0.8 target are marked *
+============================================================================================ 
+   p    q  delta   assumed     n | true phi = -0.2 true phi = 0.0  true phi = +0.2
+-------------------------------------------------------------------------------------------- 
+ 0.3  0.5   0.10      -0.2    38 | 0.815 ,0.803   0.791*,0.778*  0.771*,0.758*
+ 0.3  0.5   0.10       0.0    46 | 0.837 ,0.828   0.812 ,0.802   0.791*,0.782*
+ 0.3  0.5   0.10       0.2    54 | 0.855 ,0.849   0.830 ,0.823   0.809 ,0.801 
+ 0.3  0.5   0.15      -0.2    28 | 0.853 ,0.803   0.826 ,0.778*  0.804 ,0.758*
+ 0.3  0.5   0.15       0.0    33 | 0.869 ,0.827   0.842 ,0.801   0.820 ,0.781*
+ 0.3  0.5   0.15       0.2    38 | 0.882 ,0.848   0.856 ,0.822   0.834 ,0.800 
+ 0.5  0.5   0.10      -0.2    45 | 0.819 ,0.802   0.795*,0.778*  0.776*,0.759*
+ 0.5  0.5   0.10       0.0    54 | 0.840 ,0.825   0.815 ,0.801   0.795*,0.781*
+ 0.5  0.5   0.10       0.2    64 | 0.859 ,0.847   0.834 ,0.822   0.814 ,0.802 
+ 0.5  0.5   0.15      -0.2    31 | 0.852 ,0.801   0.825 ,0.775*  0.803 ,0.755*
+ 0.5  0.5   0.15       0.0    38 | 0.872 ,0.830   0.845 ,0.803   0.823 ,0.782*
+ 0.5  0.5   0.15       0.2    44 | 0.887 ,0.851   0.860 ,0.824   0.838 ,0.802 
+============================================================================================ 
+
+CHECK 1 -- every cell of Table 5 against the manuscript
+  n      12/12 agree (max |diff| = 0.00000)
+  L_m2   12/12 agree (max |diff| = 0.00047)
+  H_m2   12/12 agree (max |diff| = 0.00046)
+  L_00   12/12 agree (max |diff| = 0.00049)
+  H_00   12/12 agree (max |diff| = 0.00046)
+  L_p2   12/12 agree (max |diff| = 0.00047)
+  H_p2   12/12 agree (max |diff| = 0.00050)
+
+  => 0 disagreements over 84 cells
+
+CHECK 2 -- the diagonal meets both targets by construction
+  [ok] diagonal entries at or above the 0.8 target              12 of 12
+
+CHECK 3 -- every entry above the diagonal falls below target
+  [ok] PCS_H below 0.8 whenever true phi > assumed phi          12 of 12 PCS_H entries
+
+CHECK 4 -- Section 5.3, the size of the cost of under-assuming phi
+  [ok] mean PCS_H loss from under-assuming phi by 0.2           recomputed 0.0225, manuscript 0.0200
+  [ok] mean PCS_H loss from under-assuming phi by 0.4           recomputed 0.0440, manuscript 0.0450
+  [--]   ranges                                                 0.0198 to 0.0286 (gap 0.2), 0.0427 to 0.0476 (gap 0.4)
+
+CHECK 5 -- Section 5.3, the price of over-assuming phi
+  [ok] extra patients per arm per +0.2 in assumed phi           recomputed 5, 10, manuscript 5, 10
+  [--]   all increments                                         8, 8, 9, 10, 5, 5, 7, 6
+
+CHECK 6 -- Section 5.3, phi does not change which dose is preferred
+  [ok] delta = 0.10 : Delta mu = (-0.060, +0.060) at every phi; v(S_H) = 0.1720, 0.2132, 0.2544
+  [ok] delta = 0.15 : Delta mu = (-0.075, +0.075) at every phi; v(S_H) = 0.1686, 0.2094, 0.2501
+
+============================================================================================ 
+Table 5: 0 disagreements with the manuscript.
+============================================================================================ 

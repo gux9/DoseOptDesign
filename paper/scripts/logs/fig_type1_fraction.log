@@ -1,0 +1,46 @@
+  [ 1/15] binary  N = 200  n1 =  20  (2 s elapsed)
+  [ 2/15] binary  N = 200  n1 =  40  (4 s elapsed)
+  [ 3/15] binary  N = 200  n1 =  60  (6 s elapsed)
+  [ 4/15] binary  N = 200  n1 =  80  (9 s elapsed)
+  [ 5/15] binary  N = 200  n1 = 100  (11 s elapsed)
+  [ 6/15] binary  N = 400  n1 =  40  (13 s elapsed)
+  [ 7/15] binary  N = 400  n1 =  80  (15 s elapsed)
+  [ 8/15] binary  N = 400  n1 = 120  (18 s elapsed)
+  [ 9/15] binary  N = 400  n1 = 160  (20 s elapsed)
+  [10/15] binary  N = 400  n1 = 200  (23 s elapsed)
+  [11/15] binary  N = 600  n1 =  60  (25 s elapsed)
+  [12/15] binary  N = 600  n1 = 120  (27 s elapsed)
+  [13/15] binary  N = 600  n1 = 180  (30 s elapsed)
+  [14/15] binary  N = 600  n1 = 240  (33 s elapsed)
+  [15/15] binary  N = 600  n1 = 300  (35 s elapsed)
+  log-rank: 15 scenarios at 1,000,000 replications on 3 worker(s) ...
+  done in 2439 s
+
+Type I error (observed; plug-in in parentheses)
+    N    n1  n1/N            Z-test          binomial          log-rank
+  200    20  0.10   0.0371 (0.0371)   0.0267 (0.0285)   0.0293 (0.0288)
+  200    40  0.20   0.0406 (0.0434)   0.0293 (0.0336)   0.0310 (0.0306)
+  200    60  0.30   0.0433 (0.0487)   0.0316 (0.0379)   0.0320 (0.0320)
+  200    80  0.40   0.0456 (0.0537)   0.0330 (0.0420)   0.0329 (0.0332)
+  200   100  0.50   0.0472 (0.0583)   0.0342 (0.0458)   0.0339 (0.0342)
+  400    40  0.10   0.0334 (0.0371)   0.0334 (0.0355)   0.0292 (0.0288)
+  400    80  0.20   0.0371 (0.0434)   0.0371 (0.0415)   0.0304 (0.0306)
+  400   120  0.30   0.0396 (0.0487)   0.0396 (0.0467)   0.0319 (0.0319)
+  400   160  0.40   0.0416 (0.0537)   0.0416 (0.0515)   0.0325 (0.0331)
+  400   200  0.50   0.0431 (0.0583)   0.0431 (0.0560)   0.0336 (0.0342)
+  600    60  0.10   0.0355 (0.0371)   0.0295 (0.0316)   0.0292 (0.0288)
+  600   120  0.20   0.0392 (0.0434)   0.0326 (0.0371)   0.0303 (0.0306)
+  600   180  0.30   0.0426 (0.0487)   0.0354 (0.0418)   0.0317 (0.0319)
+  600   240  0.40   0.0441 (0.0537)   0.0367 (0.0462)   0.0326 (0.0331)
+  600   300  0.50   0.0462 (0.0583)   0.0384 (0.0503)   0.0334 (0.0342)
+
+  [ok] Z-test plug-in identical across N at each fraction (max spread 1.1e-16)
+  [ok] N = 200, n1 = 40 vs Table 7: Z 0.0406 vs 0.0409, binomial 0.0293 vs 0.0297 (-1.0, -1.7 SE)
+  [ok] N = 200, n1 = 80 vs Table 7: Z 0.0456 vs 0.0454, binomial 0.0330 vs 0.0328 (0.8, 0.8 SE)
+  n1/N = 0.1: range over N  Z 0.0334-0.0371, binomial 0.0267-0.0334, log-rank 0.0292-0.0293
+  n1/N = 0.2: range over N  Z 0.0371-0.0406, binomial 0.0293-0.0371, log-rank 0.0303-0.0310
+  n1/N = 0.3: range over N  Z 0.0396-0.0433, binomial 0.0316-0.0396, log-rank 0.0317-0.0320
+  n1/N = 0.4: range over N  Z 0.0416-0.0456, binomial 0.0330-0.0416, log-rank 0.0325-0.0329
+  n1/N = 0.5: range over N  Z 0.0431-0.0472, binomial 0.0342-0.0431, log-rank 0.0334-0.0339
+
+wrote /home/user/DoseOptimizationPaper/figures/fig_type1_fraction.pdf 

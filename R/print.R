@@ -89,7 +89,19 @@ print.dose_design <- function(x, ...) {
   cat(sprintf("  Total n:   %d\n\n", 2 * x$n))
   
   cat("Decision Threshold:\n")
-  cat(sprintf("  lambda_u:  %.6f\n\n", x$lambda_u))
+  thr <- if (is.null(x$threshold)) "" else switch(x$threshold,
+    optimal  = " (minimizes n)",
+    searched = " (midpoint of the feasible thresholds)",
+    fixed    = " (fixed)",
+    "")
+  cat(sprintf("  lambda_u:  %.6f%s\n", x$lambda_u, thr))
+  if (identical(x$threshold, "fixed") && !is.null(x$n_L) && !is.na(x$n_L)) {
+    cat(sprintf("  n for Scenario L: %d, for Scenario H: %d\n", x$n_L, x$n_H))
+  }
+  if (x$lambda_u < 0) {
+    cat("  A tie selects Dose H.\n")
+  }
+  cat("\n")
   
   # Attained vs nominal PCS.  For the approximate method the nominal values are
   # the normal-approximation probabilities and equal the targets by
@@ -121,6 +133,9 @@ print.dose_design <- function(x, ...) {
   cat("Utility:\n")
   cat(sprintf("  u = [%.4f, %.4f, %.4f, %.4f]\n", 
               x$utility[1], x$utility[2], x$utility[3], x$utility[4]))
+  if (!is.null(x$eta) && is.finite(x$eta)) {
+    cat(sprintf("  interaction eta = %.4f\n", x$eta))
+  }
   cat("\n")
   
   # The scenario lists store the variance as `v`; `variance` is the ROSE
@@ -142,14 +157,16 @@ print.dose_design <- function(x, ...) {
               x$scenario_H$delta_mu, scen_v(x$scenario_H)))
   
   cat("Parameters:\n")
-  cat(sprintf("  phi = %.2f\n", x$phi))
-  if (!is.null(x$delta)) {
+  cat(sprintf("  phi = %.2f\n", x$inputs$phi))
+  if (!is.null(x$delta) && is.finite(x$delta)) {
     cat(sprintf("  delta = %.3f, d = %.3f\n", x$delta, x$d))
   }
   
-  if (is_exact) {
+  if (is_exact && !is.null(x$search_info)) {
     cat("\nSearch Info:\n")
-    cat(sprintf("  Approx n: %d\n", x$n_approx))
+    cat(sprintf("  Approx n: %d\n", x$search_info$n_approx))
+    cat(sprintf("  Searched n from %d; lattice denominator %d\n",
+                x$search_info$min_search, x$search_info$den))
   }
   
   invisible(x)

@@ -3,25 +3,51 @@
 #' Determines sample size using normal approximation to the distribution
 #' of the utility score difference between two doses.
 #'
-#' @param pL Baseline response rate for low dose (0 < pL < 1)
-#' @param qL Baseline no-AE rate for low dose (0 < qL < 1)
-#' @param delta Efficacy margin: pH = pL + delta in Scenario H (delta > 0)
-#' @param d Safety margin: qH = qL - d in Scenario L (d >= 0)
+#' @param pL Planning response rate p (0 < pL < 1), Modes 1 and 2
+#' @param qL Planning no-AE rate q (0 < qL < 1), Modes 1 and 2
+#' @param delta Efficacy margin (delta > 0). In Scenario H, Dose L has
+#'   response rate pL - delta and Dose H has pL.
+#' @param d Safety margin (d > 0). In Scenario L, Dose L has no-AE rate qL and
+#'   Dose H has qL - d.
+#' @param pL_L,qL_L Response/no-AE rates for low dose in Scenario L (Mode 3).
+#' @param pH_L,qH_L Response/no-AE rates for high dose in Scenario L
+#'   (Modes 2 and 3).
+#' @param pL_H,qL_H Response/no-AE rates for low dose in Scenario H
+#'   (Modes 2 and 3).
+#' @param pH_H,qH_H Response/no-AE rates for high dose in Scenario H (Mode 3).
 #' @param phi Correlation between efficacy and safety (-1 <= phi <= 1)
 #' @param alpha_L Target PCS for Scenario L (default 0.8)
 #' @param alpha_H Target PCS for Scenario H (default 0.8)
 #' @param u Optional: Custom utility scores vector of length 4
-#'          If NULL, calculated from r = delta/d
+#'          If NULL, calculated from r = delta/d and `eta` by [calc_utility()]
+#' @param eta Interaction between efficacy and safety, eta = 1 - (u2 + u3).
+#'          Default 0 (additive independence). Used only when `u` is NULL.
+#' @param lambda_u Selection threshold. If NULL (default), n and the threshold
+#'          are chosen together: n is the jointly optimal sample size and
+#'          lambda_u the threshold that minimizes it (Section 3.3.2 of the
+#'          paper). If a number, the threshold is fixed and n = max(n_L, n_H)
+#'          from the direct approach (Section 3.3.1); it must lie strictly
+#'          between the mean utility differences of Scenarios L and H.
+#'          `lambda_u = 0` gives a design in which a tie selects Dose L.
 #' @param den Denominator for the integer lattice used to compute the attained
-#'          PCS (default 10). Must satisfy that `u * den` is integral.
+#'          PCS (default 10). If `u * den` is not integral, a denominator that
+#'          is (such as 100) is used instead.
 #'
 #' @return List containing:
 #'   - n: Sample size per arm (integer)
-#'   - lambda_u: Decision threshold
+#'   - lambda_u: Decision threshold. With `lambda_u = NULL` it is the
+#'     threshold that minimizes n, which can be negative with an interaction;
+#'     a tie then selects Dose H.
+#'   - threshold: "optimal" or "fixed"
+#'   - eta: Interaction of the scores used, u1 - u2 - u3 + u4
+#'   - n_L, n_H: With a fixed threshold, the sample sizes that meet the target
+#'     in Scenario L and in Scenario H; n is the larger.
 #'   - PCS_L: Nominal PCS under Scenario L from the normal approximation.
-#'     Equals `alpha_L` by construction and is not the attained probability.
+#'     With the optimal threshold it equals `alpha_L` by construction and is
+#'     not the attained probability.
 #'   - PCS_H: Nominal PCS under Scenario H from the normal approximation.
-#'     Equals `alpha_H` by construction and is not the attained probability.
+#'     With the optimal threshold it equals `alpha_H` by construction and is
+#'     not the attained probability.
 #'   - PCS_L_exact, PCS_H_exact: PCS the design actually attains at this
 #'     `(n, lambda_u)`, by exact multinomial enumeration. At the small sample
 #'     sizes typical of dose optimization studies these can fall materially
@@ -43,6 +69,17 @@
 #'   pL = 0.3, qL = 0.5, delta = 0.1, d = 0.15, phi = 0.2,
 #'   u = c(1, 0.6, 0.4, 0)
 #' )
+#'
+#' # Interaction eta = 0.2: u = (1, 0.48, 0.32, 0)
+#' design3 <- calc_sample_size_utility_approx(
+#'   pL = 0.3, qL = 0.5, delta = 0.1, d = 0.15, phi = 0, eta = 0.2
+#' )
+#'
+#' # Threshold fixed at 0, so that a tie selects Dose L
+#' design4 <- calc_sample_size_utility_approx(
+#'   pL = 0.3, qL = 0.5, delta = 0.1, d = 0.15, phi = 0, eta = 0.2,
+#'   lambda_u = 0
+#' )
 #' @export
 calc_sample_size_utility_approx <- function(
     pL = NULL, qL = NULL,
@@ -54,10 +91,23 @@ calc_sample_size_utility_approx <- function(
     phi = 0,
     alpha_L = 0.8, alpha_H = 0.8,
     u = NULL,
-    den = 10
+    den = 10,
+    eta = 0,
+    lambda_u = NULL
 ) {
   
   # ===== Common Validation =====
+  if (!is.numeric(eta) || length(eta) != 1 || !is.finite(eta)) {
+    stop("eta must be a finite number")
+  }
+  if (!is.null(u) && eta != 0) {
+    stop("Give either u or eta, not both: eta enters only through the ",
+         "utility scores calculated when u is NULL.")
+  }
+  if (!is.null(lambda_u) &&
+      (!is.numeric(lambda_u) || length(lambda_u) != 1 || !is.finite(lambda_u))) {
+    stop("lambda_u must be NULL or a finite number")
+  }
   if (!is.numeric(phi) || phi < -1 || phi > 1) {
     stop("phi must be between -1 and 1")
   }
@@ -114,8 +164,8 @@ calc_sample_size_utility_approx <- function(
     }
     
     # Validate derived values
-    if (pL + delta > 1) {
-      stop("pL + delta must not exceed 1 (would create invalid probability)")
+    if (pL - delta < 0) {
+      stop("pL - delta must be non-negative (would create invalid probability)")
     }
     if (qL - d < 0) {
       stop("qL - d must be non-negative (would create invalid probability)")
@@ -140,7 +190,7 @@ calc_sample_size_utility_approx <- function(
         stop("d cannot be zero for automatic utility calculation")
       }
       r <- delta / d
-      u <- calc_utility(r)
+      u <- calc_utility(r, eta)
     }
   }
   
@@ -189,7 +239,7 @@ calc_sample_size_utility_approx <- function(
         stop("d cannot be zero for automatic utility calculation")
       }
       r <- delta_calculated / d_calculated
-      u <- calc_utility(r)
+      u <- calc_utility(r, eta)
     }
   }
   
@@ -276,9 +326,33 @@ calc_sample_size_utility_approx <- function(
   z_alpha_L <- qnorm(alpha_L)
   z_1_alpha_H <- qnorm(1 - alpha_H)
   
-  n_continuous <- ((z_alpha_L * sqrt(v_L) - z_1_alpha_H * sqrt(v_H)) / 
-                     (delta_mu_H - delta_mu_L))^2
-  n <- ceiling(n_continuous)
+  if (is.null(lambda_u)) {
+    # Jointly optimal n and threshold (Section 3.3.2): n is rounded up
+    # before lambda_u is computed.
+    threshold <- "optimal"
+    n_continuous <- ((z_alpha_L * sqrt(v_L) - z_1_alpha_H * sqrt(v_H)) / 
+                       (delta_mu_H - delta_mu_L))^2
+    n <- ceiling(n_continuous)
+    n_L <- NA_integer_
+    n_H <- NA_integer_
+  } else {
+    # Direct approach for a given threshold (Section 3.3.1): each
+    # requirement is solved for n, and n is the larger.
+    threshold <- "fixed"
+    if (alpha_L <= 0.5 || alpha_H <= 0.5) {
+      stop("With a fixed lambda_u, alpha_L and alpha_H must exceed 0.5")
+    }
+    if (lambda_u <= delta_mu_L || lambda_u >= delta_mu_H) {
+      stop(sprintf(paste0("lambda_u = %g must lie strictly between the mean ",
+                          "utility differences of Scenario L (%.4f) and ",
+                          "Scenario H (%.4f)."),
+                   lambda_u, delta_mu_L, delta_mu_H))
+    }
+    n_L <- ceiling(z_alpha_L^2 * v_L / (lambda_u - delta_mu_L)^2)
+    n_H <- ceiling(qnorm(alpha_H)^2 * v_H / (delta_mu_H - lambda_u)^2)
+    n_continuous <- NA_real_
+    n <- max(n_L, n_H)
+  }
   
   # Validate sample size
   if (n < 2) {
@@ -290,12 +364,15 @@ calc_sample_size_utility_approx <- function(
   }
   
   # ===== Calculate Decision Threshold =====
-  lambda_u <- delta_mu_H + z_1_alpha_H * sqrt(v_H / n)
+  if (threshold == "optimal") {
+    lambda_u <- delta_mu_H + z_1_alpha_H * sqrt(v_H / n)
+  }
   
   # ===== Nominal PCS (normal approximation) =====
-  # These equal the targets alpha_L / alpha_H by construction, because n and
-  # lambda_u were solved from these same normal equations. They are NOT the
-  # probabilities the design attains -- see PCS_L_exact / PCS_H_exact below.
+  # With the optimal threshold these equal the targets alpha_L / alpha_H by
+  # construction, because n and lambda_u were solved from these same normal
+  # equations. They are NOT the probabilities the design attains -- see
+  # PCS_L_exact / PCS_H_exact below.
   pcs_L <- pnorm((lambda_u - delta_mu_L) / sqrt(v_L / n))
   pcs_H <- 1 - pnorm((lambda_u - delta_mu_H) / sqrt(v_H / n))
   
@@ -307,6 +384,10 @@ calc_sample_size_utility_approx <- function(
   result <- list(
     n = n,
     lambda_u = lambda_u,
+    threshold = threshold,
+    n_L = n_L,
+    n_H = n_H,
+    n_continuous = n_continuous,
     PCS_L = pcs_L,
     PCS_H = pcs_H,
     PCS_L_exact = attained$PCS_L,
@@ -333,11 +414,15 @@ calc_sample_size_utility_approx <- function(
     ),
     utility = u,
     r = r,
+    eta = if (is.na(r)) u[1] - u[2] - u[3] + u[4] else eta,
     delta = delta_calculated,
     d = d_calculated,
+    method = "approximate",
     inputs = list(
       mode = mode_name, 
       phi = phi,
+      eta = eta,
+      lambda_u = if (threshold == "fixed") lambda_u else NULL,
       alpha_L = alpha_L, 
       alpha_H = alpha_H,
       pL = pL, 

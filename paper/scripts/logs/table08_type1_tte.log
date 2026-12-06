@@ -1,0 +1,114 @@
+Loaded dose_opt_core.R - version 1.1.0 (2026-11-23) 
+Loaded tte_simulation.R 
+
+CHECK 0 -- closed-form Cox vs survival::coxph on one 400-patient replication
+  beta      0.0660988186  vs  0.0660988186
+  score^2   0.43238085  vs  0.43238085
+  LRT       0.43216439  vs  0.43216439
+  Wald Z    0.65743814  vs  0.65743814
+
+Simulating 36 scenarios at 1,000,000 replications each on 3 worker(s) ...
+done in 3446.3 s
+
+======================================================================================================== 
+TABLE S3 -- recomputed
+======================================================================================================== 
+   p  rho_c   n1  n1+n2 |    Obs    Est |    Obs    Est |  score    LRT   Wald |    Est
+                        |  Landmark Z   |  One-sample Exp |    Two-sample (observed) | two-sample
+-------------------------------------------------------------------------------------------------------- 
+ 0.3    0.7   40    200 | 0.0301 0.0311 | 0.0276 0.0335 | 0.0310 0.0307 0.0308 | 0.0308
+ 0.3    0.7   60    200 | 0.0314 0.0326 | 0.0292 0.0357 | 0.0322 0.0319 0.0320 | 0.0322
+ 0.3    0.7   80    200 | 0.0323 0.0338 | 0.0306 0.0376 | 0.0330 0.0328 0.0328 | 0.0334
+ 0.3    0.7  100    200 | 0.0331 0.0350 | 0.0316 0.0393 | 0.0341 0.0338 0.0338 | 0.0345
+ 0.4    0.7   40    200 | 0.0294 0.0303 | 0.0278 0.0332 | 0.0306 0.0303 0.0304 | 0.0306
+ 0.4    0.7   60    200 | 0.0305 0.0316 | 0.0292 0.0353 | 0.0325 0.0322 0.0323 | 0.0320
+ 0.4    0.7   80    200 | 0.0315 0.0327 | 0.0305 0.0372 | 0.0331 0.0328 0.0328 | 0.0332
+ 0.4    0.7  100    200 | 0.0324 0.0337 | 0.0314 0.0389 | 0.0343 0.0340 0.0340 | 0.0342
+ 0.5    0.7   40    200 | 0.0287 0.0295 | 0.0274 0.0327 | 0.0308 0.0305 0.0306 | 0.0302
+ 0.5    0.7   60    200 | 0.0294 0.0305 | 0.0287 0.0346 | 0.0323 0.0320 0.0321 | 0.0315
+ 0.5    0.7   80    200 | 0.0304 0.0315 | 0.0297 0.0364 | 0.0324 0.0321 0.0322 | 0.0327
+ 0.5    0.7  100    200 | 0.0313 0.0323 | 0.0308 0.0380 | 0.0338 0.0334 0.0335 | 0.0337
+ 0.3    0.3   40    200 | 0.0265 0.0273 | 0.0241 0.0282 | 0.0279 0.0276 0.0277 | 0.0272
+ 0.3    0.3   60    200 | 0.0269 0.0278 | 0.0245 0.0290 | 0.0280 0.0278 0.0278 | 0.0277
+ 0.3    0.3   80    200 | 0.0273 0.0282 | 0.0249 0.0296 | 0.0285 0.0282 0.0283 | 0.0282
+ 0.3    0.3  100    200 | 0.0278 0.0286 | 0.0254 0.0302 | 0.0290 0.0287 0.0288 | 0.0286
+ 0.4    0.3   40    200 | 0.0264 0.0272 | 0.0238 0.0282 | 0.0275 0.0273 0.0273 | 0.0272
+ 0.4    0.3   60    200 | 0.0270 0.0277 | 0.0246 0.0290 | 0.0282 0.0279 0.0280 | 0.0278
+ 0.4    0.3   80    200 | 0.0274 0.0281 | 0.0253 0.0296 | 0.0287 0.0284 0.0285 | 0.0282
+ 0.4    0.3  100    200 | 0.0278 0.0285 | 0.0258 0.0302 | 0.0289 0.0286 0.0287 | 0.0286
+ 0.5    0.3   40    200 | 0.0266 0.0271 | 0.0241 0.0281 | 0.0277 0.0274 0.0275 | 0.0272
+ 0.5    0.3   60    200 | 0.0270 0.0276 | 0.0246 0.0289 | 0.0284 0.0281 0.0282 | 0.0277
+ 0.5    0.3   80    200 | 0.0273 0.0280 | 0.0253 0.0295 | 0.0286 0.0283 0.0284 | 0.0281
+ 0.5    0.3  100    200 | 0.0280 0.0283 | 0.0258 0.0301 | 0.0291 0.0288 0.0288 | 0.0285
+ 0.3    0.0   40    200 | 0.0246 0.0251 | 0.0213 0.0251 | 0.0256 0.0254 0.0254 | 0.0250
+ 0.3    0.0   60    200 | 0.0249 0.0251 | 0.0215 0.0251 | 0.0256 0.0254 0.0254 | 0.0250
+ 0.3    0.0   80    200 | 0.0246 0.0251 | 0.0214 0.0251 | 0.0254 0.0252 0.0252 | 0.0250
+ 0.3    0.0  100    200 | 0.0247 0.0251 | 0.0214 0.0251 | 0.0253 0.0250 0.0251 | 0.0250
+ 0.4    0.0   40    200 | 0.0246 0.0251 | 0.0214 0.0251 | 0.0254 0.0252 0.0252 | 0.0250
+ 0.4    0.0   60    200 | 0.0245 0.0251 | 0.0214 0.0251 | 0.0260 0.0258 0.0258 | 0.0250
+ 0.4    0.0   80    200 | 0.0243 0.0251 | 0.0214 0.0251 | 0.0257 0.0254 0.0255 | 0.0250
+ 0.4    0.0  100    200 | 0.0244 0.0251 | 0.0212 0.0251 | 0.0253 0.0251 0.0251 | 0.0250
+ 0.5    0.0   40    200 | 0.0244 0.0251 | 0.0214 0.0251 | 0.0253 0.0251 0.0251 | 0.0250
+ 0.5    0.0   60    200 | 0.0247 0.0251 | 0.0216 0.0251 | 0.0255 0.0253 0.0253 | 0.0250
+ 0.5    0.0   80    200 | 0.0243 0.0251 | 0.0213 0.0251 | 0.0257 0.0254 0.0255 | 0.0250
+ 0.5    0.0  100    200 | 0.0245 0.0251 | 0.0213 0.0251 | 0.0254 0.0251 0.0252 | 0.0250
+======================================================================================================== 
+
+CHECK 1 -- Observed columns of Table S3
+  [ok] Landmark Z               max |diff| = 0.00005; agree to the printed 4 decimals
+  [ok] One-sample               max |diff| = 0.00005; agree to the printed 4 decimals
+  [ok] Likelihood ratio         max |diff| = 0.00005; agree to the printed 4 decimals
+  [ok] Log-rank (score)         max |diff| = 0.00005; agree to the printed 4 decimals
+  Monte Carlo SE of one entry here: 0.00016 (at nsim = 1,000,000)
+
+CHECK 1b -- Supplement S3: the score test rejects slightly more often than the LRT
+  [ok] mean score minus LRT rejection rate            recomputed +0.00026, manuscript +0.0003
+       over 36,000,000 replications: score alone 9496 times, LRT alone 0 times
+
+CHECK 2 -- Est columns (plug-ins; Monte Carlo only through the Stage 1 moments)
+  [ok] Landmark Z               max |diff| = 0.00005 (tolerance 0.00005)
+  [ok] One-sample               max |diff| = 0.00005 (tolerance 0.00005)
+  [ok] Likelihood ratio         max |diff| = 0.00005 (tolerance 0.00005)
+  [ok] Log-rank (score)         max |diff| = 0.00005 (tolerance 0.00005)
+  [ok] the two Cox columns share one plug-in (table note)
+
+CHECK 3 -- Table S4, mean observed Type I error by rho_c (0.7, 0.3, 0)
+  [ok] Landmark Z-test                                recomputed 0.0309, 0.0272, 0.0245, manuscript 0.0309, 0.0272, 0.0245
+  [ok] One-sample exponential                         recomputed 0.0295, 0.0248, 0.0214, manuscript 0.0295, 0.0248, 0.0214
+  [ok] Likelihood ratio                               recomputed 0.0322, 0.0281, 0.0253, manuscript 0.0322, 0.0281, 0.0253
+  [ok] Log-rank (score)                               recomputed 0.0325, 0.0284, 0.0255, manuscript 0.0325, 0.0284, 0.0255
+       (to the printed 4 decimals)
+
+CHECK 4 -- Table S4 and Section 5.5, inflation factors relative to alpha = 0.025
+  [ok] Landmark Z                                     recomputed 1.24, 1.09, 0.98, manuscript 1.24, 1.09, 0.98
+  [ok] One-sample                                     recomputed 1.18, 0.99, 0.86, manuscript 1.18, 0.99, 0.86
+  [ok] Likelihood ratio                               recomputed 1.29, 1.12, 1.01, manuscript 1.29, 1.12, 1.01
+  [ok] Log-rank (score)                               recomputed 1.30, 1.13, 1.02, manuscript 1.30, 1.13, 1.02
+
+CHECK 5 -- Supplement S3 and Section 5.5, direction and size of the plug-in error
+  [ok] landmark plug-in above Observed in every scenario          36 of 36
+  [ok] landmark gap 0.0006-0.0012 on average, at most 0.0019      0.0012, 0.0007, 0.0006; max 0.0019
+  [ok] one-sample mean overestimation 0.0037-0.0065               0.0065, 0.0044, 0.0037
+  [ok] one-sample at rho_c = 0.3: single scenarios up to 0.0258   0.0258
+  [ok] log-rank plug-in within 0.001 in every scenario (5.5)      0.0010
+
+CHECK 6 -- table notes and Section 5.1, realised Pearson correlation rho_TX
+  [ok] rho_TX at rho_c = 0.7, 0.3, 0                  recomputed 0.527, 0.220, -0.000, manuscript 0.530, 0.220, 0.000
+       (positive T means longer survival, so the sign convention here
+        makes rho_TX positive when responders survive longer)
+
+CHECK 7 -- why the one-sample exponential runs below nominal at rho_c = 0
+  [--] size with NO selection, 200 patients           0.0212 (0.85x nominal; nsim = 1,000,000)
+  [--] mean of log(lambda_hat) - log(lambda_0)        0.0023
+       a positive mean confirms the upward (Jensen) shift of lambda_hat, which
+       moves probability mass out of the lower rejection tail
+
+CHECK 8 -- monotone increase with n_1
+  strictly monotone in n_1, of the 3 p-values at each rho_c: 
+       rho_c = 0.7  observed: landmark 100% one-sample 100% LRT 100% score 100%   |  plug-in: landmark 100% two-sample 100%
+       rho_c = 0.3  observed: landmark 100% one-sample 100% LRT 100% score 100%   |  plug-in: landmark 100% two-sample 100%
+       rho_c = 0.0  observed: landmark   0% one-sample   0% LRT   0% score   0%   |  plug-in: landmark   0% two-sample   0%
+
+======================================================================================================== 
+Table S3 recomputed at nsim = 1,000,000 per scenario.
+======================================================================================================== 

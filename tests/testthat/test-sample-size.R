@@ -35,14 +35,22 @@ test_that("utility exact >= utility approx in n", {
   expect_gte(res_e$PCS_H, 0.80)
 })
 
-test_that("direct approx returns valid result", {
-  res <- sample_size_direct_approx(
-    p = c(0.3, 0.4), q = c(0.5, 0.5),
-    delta = 0.10, d = 0.10
+test_that("direct approach: a fixed threshold needs at least the optimal n", {
+  opt <- calc_sample_size_utility_approx(
+    pL = 0.3, qL = 0.5, delta = 0.10, d = 0.15, phi = 0
   )
-  expect_s3_class(res, "ss_direct")
-  expect_true(res$n_design > 0)
-  expect_equal(nrow(res$scenarios), 2)
+  fix <- calc_sample_size_utility_approx(
+    pL = 0.3, qL = 0.5, delta = 0.10, d = 0.15, phi = 0, lambda_u = 0.02
+  )
+  expect_equal(fix$threshold, "fixed")
+  expect_equal(fix$n, max(fix$n_L, fix$n_H))
+  expect_gte(fix$n, opt$n)
+  # Equations n_L_direct and n_H_direct
+  sL <- fix$scenario_L; sH <- fix$scenario_H
+  expect_equal(fix$n_L, ceiling(qnorm(0.8)^2 * sL$v / (0.02 - sL$delta_mu)^2))
+  expect_equal(fix$n_H, ceiling(qnorm(0.8)^2 * sH$v / (sH$delta_mu - 0.02)^2))
+  expect_gte(fix$PCS_L, 0.8)
+  expect_gte(fix$PCS_H, 0.8)
 })
 
 test_that("ROSE exact >= ROSE approx", {
