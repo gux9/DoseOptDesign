@@ -6,7 +6,7 @@
 #           "Type I error of four confirmatory time-to-event tests by
 #            efficacy--survival correlation"
 #           and the simulation results of Supplementary Section S3.4.
-#           Table 8 and Section 5.5.4 summarise the same scenarios.
+#           Table 8 and Section 5.5.3 summarise the same scenarios.
 #
 # -----------------------------------------------------------------------------
 # SIMULATION SIZE -- READ THIS BEFORE COMPARING NUMBERS

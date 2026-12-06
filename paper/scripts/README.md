@@ -72,7 +72,7 @@ print their tables to the console (and to `scripts/logs/`).
 | `fig1_workflow.R` | Figure 1 | diagram | < 1 s |
 | `fig_bias_nonnull.R` | Figure 2, Equation (32), the numbers of Section 4.2 | analytic + 10⁶ Monte Carlo per point | 10 s |
 | `fig_pcs_map.R` | Figure 3, the numbers of Section 5.3 | exact enumeration | 20 s |
-| `fig_type1_fraction.R` | Figure 4, Equation (43), Section 5.5.3 | 10⁶ binary and time-to-event Monte Carlo, parallel | 15 min on 4 cores |
+| `fig_type1_fraction.R` | Figure 4, Equation (43), Section 5.5.4 | 10⁶ binary and time-to-event Monte Carlo, parallel | 15 min on 4 cores |
 | `table05_sample_size_pcs.R` | Table 4, Supplementary Table S2, Section 5.2 | exact enumeration, 10⁶ PCS check | 1 min |
 | `table04_phi_sensitivity.R` | Table 5 | exact enumeration | 3 s |
 | `table06_selection_bias.R` | Table 6, Section 5.4, Supplementary Section S4 | analytic + 10⁶ Monte Carlo | 40 s |

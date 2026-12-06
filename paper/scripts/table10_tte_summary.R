@@ -3,7 +3,7 @@
 #
 # SUPPORTS: Supplementary Table S4 (\label{tab:S-tte_summary}) and Table 8
 #           (\label{tab:tte_summary}), which repeats its binary and log-rank
-#           rows, and the time-to-event statements of Section 5.5.4 and the
+#           rows, and the time-to-event statements of Section 5.5.3 and the
 #           Discussion.
 #
 # Table S4 has two kinds of row:
