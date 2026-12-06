@@ -120,8 +120,10 @@ bilinear <- function(x, y, z, xo, yo) {
 }
 
 
-fills <- c(tint(STYLE$pole_low, 0.30), STYLE$neutral, tint(STYLE$pole_high, 0.30))
-fig_device(OUT_PDF, width = 7.0, height = 3.0)
+## The select-L shading is darker than the select-H shading, so the two regions
+## also differ in grayscale (luminance about 0.74, 0.84 and 0.94 for L, H, neither).
+fills <- c(tint(STYLE$pole_low, 0.45), STYLE$neutral, tint(STYLE$pole_high, 0.30))
+fig_device(OUT_PDF, width = 7.0, height = 3.2, pointsize = 10)
 layout(matrix(c(1, 2, 3, 4, 4, 4), 2, byrow = TRUE), heights = c(1, 0.16))
 for (k in seq_along(maps)) {
   m <- maps[[k]]
@@ -136,7 +138,7 @@ for (k in seq_along(maps)) {
   axis(1, at = seq(-0.2, 0.2, 0.1), labels = sprintf("%.1f", seq(-0.2, 0.2, 0.1)))
   axis(2, at = seq(-0.3, 0.2, 0.1), labels = sprintf("%.1f", seq(-0.3, 0.2, 0.1)))
   contour(DP, DQ, m$P, levels = seq(0.1, 0.9, 0.1), add = TRUE,
-          col = STYLE$muted, lwd = 0.6, labcex = 0.6, drawlabels = TRUE)
+          col = STYLE$muted, lwd = 0.6, labcex = 0.7, drawlabels = TRUE)
   abline(a = 0, b = -m$u[2] / m$u[3], lty = 2, col = STYLE$ink, lwd = 1)
   points(c(0, m$delta), c(-m$d, 0), pch = 21, bg = "white", col = STYLE$ink, cex = 1.1)
   text(0, -m$d, expression(S[L]), pos = 4, col = STYLE$ink, cex = 0.9)
@@ -147,7 +149,7 @@ for (k in seq_along(maps)) {
         line = 0.6)
 }
 par(mar = c(0, 0, 0, 0)); plot.new()
-legend("center", horiz = TRUE, bty = "n", cex = 0.9, text.col = STYLE$ink,
+legend("center", horiz = TRUE, bty = "n", cex = 1, text.col = STYLE$ink,
        legend = c(as.expression(bquote(Pr("select L") >= .(ALPHA))), "neither",
                   as.expression(bquote(Pr("select H") >= .(ALPHA))),
                   "equal true utility"),

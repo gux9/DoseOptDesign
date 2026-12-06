@@ -49,15 +49,15 @@ for (b in BOXES) {
   rect(b$x[1], 0.06, b$x[2], 0.94, border = if (b$accent) STYLE$series[1] else STYLE$axis,
        lwd = if (b$accent) 1.6 else 1, col = if (b$accent) tint(STYLE$series[1], 0.06) else "white")
   xm <- mean(b$x)
-  text(xm, 0.83, b$title, font = 2, col = STYLE$ink, cex = 0.95)
+  text(xm, 0.83, b$title, font = 3, col = STYLE$ink, cex = 0.95)
   y <- seq(0.66, by = -0.105, length.out = length(b$lines))
   if (b$accent)
-    points(rep(b$x[1] + 0.02, length(b$lines)), y, pch = 16, cex = 0.45, col = STYLE$series[1])
+    points(rep(b$x[1] + 0.02, length(b$lines)), y, pch = 16, cex = 1, col = STYLE$series[1])
   text(if (b$accent) b$x[1] + 0.033 else xm, y, b$lines, adj = if (b$accent) c(0, 0.5) else c(0.5, 0.5),
        col = STYLE$ink2, cex = 0.85)
 }
 for (a in ARROWS) {
-  arrows(a$from + 0.008, 0.5, a$to - 0.008, 0.5, length = 0.07, col = STYLE$ink2, lwd = 1.2)
+  arrows(a$from + 0.008, 0.5, a$to - 0.008, 0.5, length = 0.07, col = STYLE$ink2, lwd = 1.5)
   text(mean(c(a$from, a$to)), 0.36, a$label, col = STYLE$ink2, cex = 0.75)
 }
 invisible(dev.off())

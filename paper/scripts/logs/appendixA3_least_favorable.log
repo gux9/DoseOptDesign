@@ -1,0 +1,57 @@
+Loaded dose_opt_core.R - version 1.1.0 (2026-11-23) 
+
+CHECK (a) -- Proposition 1(a), the decomposition of Eq. (A5)
+            six configurations, including unequal arms and lambda_u > 0
+
+configuration                                      term1     term2   plug-in        MC     diff
+------------------------------------------------------------------------------------------------ 
+null configuration                              +0.00000  +0.01049  +0.01049  +0.01049 -0.00000
+H truly inferior in efficacy                    -0.01293  +0.00536  -0.00757  -0.00732 -0.00025
+both below p_0, equal                           -0.10000  +0.00978  -0.09022  -0.09020 -0.00002
+unequal safety, equal efficacy                  +0.00000  +0.00961  +0.00961  +0.00954 +0.00006
+null configuration, lambda_u > 0                +0.00000  +0.01010  +0.01010  +0.01010 -0.00000
+equal p_0, mean utilities differ by lambda_u    +0.00000  +0.01053  +0.01053  +0.01053 +0.00000
+------------------------------------------------------------------------------------------------ 
+  largest |plug-in - MC| = 0.00025   (Monte Carlo SE about 0.00004 at nsim = 1,000,000)
+  Eq. (A5) rests on the joint-normality approximation of Theorem 1, so the
+  residual is approximation error as well as Monte Carlo error.  It is largest
+  on the configuration with a genuine efficacy difference between the arms,
+  which is where the normal approximation is doing the most work.
+
+CHECK (b) -- Proposition 1(b), E[p_J] - p_0 <= 0 on the null region
+  [ok] first term is never positive                         max = +0.000000 over 121 configurations
+  [ok] and reaches zero                                     only at p_L = p_H = 0.40
+  [--] second largest value                                 -0.00168
+
+CHECK (c) -- Section 4.2: with the moments fixed, the selection term peaks at lambda_u
+  [ok] lambda_u = 0.00 : peaks at Delta mu = +0.0000, unimodal = TRUE, max = 0.01049
+  [ok] lambda_u = 0.02 : peaks at Delta mu = +0.0200, unimodal = TRUE, max = 0.01049
+  [ok] lambda_u = 0.05 : peaks at Delta mu = +0.0500, unimodal = TRUE, max = 0.01049
+  [ok] lambda_u = 0.10 : peaks at Delta mu = +0.1000, unimodal = TRUE, max = 0.01049
+  [--] largest Delta mu reachable through safety alone      0.0400 (at q = 0.80, u_3 = 0.2)
+       so the worst case Delta mu = lambda_u is attainable for lambda_u <= 0.040
+       => a positive threshold does not attenuate the WORST case within H_0,
+          which is why the bounds, Eqs. (31) and (40), carry no attenuation
+
+CHECK (d) -- parts (c) and (d): the bound over H_0, Eq. (40), and the planning null
+  [ok] Eq. (A5) at the planning null = w_1 x Eq. (30)       0.01048846 vs 0.01048846
+  [ok] largest bias over the grid vs the bound, Eq. (40)    0.01064268 vs 0.01070474 (0.9942 of it)
+  [--] attained at                                          p_L = 0.40, p_H = 0.40, q_L = 0.95, q_H = 0.95, phi = 0.15, lambda_u = 0.00
+  [--] attainable configurations in the grid                57286 of 80864
+  [ok] planning null (q = 0.8, phi = 0, lambda_u = 0)       0.9798 of the bound
+  [ok] a configuration in H_0 exceeds the planning null     0.9942 vs 0.9798 of the bound
+  [ok] Type I error at the bound vs at the grid maximum     Z 0.04937 vs 0.04919, binomial 0.03845 vs 0.03830
+
+CHECK (e) -- the role of the threshold (Section 4.2)
+  [--] bias at the null config with lambda_u = 0.02         0.010102
+  [--] bias at q_H = q_L + lambda_u/u_3 (same H_0)          0.010535
+  [ok] the second exceeds the first by a factor of          1.04x
+  [--] attenuation factor exp(-lambda_u^2 n_1 / 4 sigma_U^2) 0.9632
+  [ok] and it is at least the unattenuated lambda_u = 0 value
+       => within H_0 the exponential attenuation is not available, so a bound
+          that keeps it is a bound for one design, not over H_0
+
+================================================================================================ 
+Appendix A.3 checked at p_0 = 0.4, q = 0.8, phi = 0, u = (1, 0.8, 0.2, 0),
+n_1 = 60, n_2 = 140, nsim = 1,000,000.
+================================================================================================ 

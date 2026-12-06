@@ -1,0 +1,62 @@
+Loaded dose_opt_core.R - version 1.1.0 (2026-11-23) 
+Loaded tte_simulation.R 
+Loaded null_case_simulation.R 
+
+Simulating the 12 binary scenarios at 1,000,000 replications ...
+done in 26.1 s
+
+Simulating 36 TTE scenarios at 1,000,000 replications each on 3 worker(s) ...
+  reusing 36 simulated scenarios from /home/user/DoseOptimizationPaper/scripts/cache/tte_tables_8_10.rds 
+done in 0.0 s
+
+================================================================================================ 
+TABLE S4 -- recomputed.  Manuscript values in brackets.
+================================================================================================ 
+Test                              rho_c = 0.7           rho_c = 0.3           rho_c = 0       
+                             Mean  Factor  [ms.]   Mean  Factor  [ms.]   Mean  Factor  [ms.]  
+------------------------------------------------------------------------------------------------ 
+Binary Z-test (reference)    0.0463  1.85x [0.0463] 0.0463  1.85x [0.0463] 0.0463  1.85x [0.0463]
+Binary binomial (reference)  0.0334  1.34x [0.0334] 0.0334  1.34x [0.0334] 0.0334  1.34x [0.0334]
+Landmark Z-test              0.0309  1.24x [0.0309] 0.0272  1.09x [0.0272] 0.0245  0.98x [0.0245]
+One-sample exponential       0.0295  1.18x [0.0295] 0.0248  0.99x [0.0248] 0.0214  0.86x [0.0214]
+Two-sample log-rank          0.0322  1.29x [0.0322] 0.0281  1.12x [0.0281] 0.0253  1.01x [0.0253]
+Two-sample Cox score         0.0325  1.30x [0.0325] 0.0284  1.13x [0.0284] 0.0255  1.02x [0.0255]
+------------------------------------------------------------------------------------------------ 
+rho_TX (realised Pearson)    0.527          [0.53] 0.220          [0.22] -0.000          [0.00]
+================================================================================================ 
+
+CHECK 1 -- every mean of Table S4 against the manuscript
+  [ok] 18 of 18 means agree to the printed 4 decimals
+
+CHECK 2 -- inflation factors (Table 8, Table S4, Section 5.5)
+  Binary Z-test (reference)     1.85x  1.85x  1.85x   [ms.  1.85x  1.85x  1.85x]
+  Binary binomial (reference)   1.34x  1.34x  1.34x   [ms.  1.34x  1.34x  1.34x]
+  Landmark Z-test               1.24x  1.09x  0.98x   [ms.  1.24x  1.09x  0.98x]
+  One-sample exponential        1.18x  0.99x  0.86x   [ms.  1.18x  0.99x  0.86x]
+  Two-sample log-rank           1.29x  1.12x  1.01x   [ms.  1.29x  1.12x  1.01x]
+  Two-sample Cox score          1.30x  1.13x  1.02x   [ms.  1.30x  1.13x  1.02x]
+
+CHECK 3 -- the time-to-event claims of Section 5.5, Supplement S3 and the Discussion
+  [ok] log-rank holds its size at rho_c = 0 (1.02x)             1.02x
+  [ok] log-rank 1.13x at rho_c = 0.3 and 1.30x at 0.7           1.13x, 1.30x
+  [ok] landmark holds its size at rho_c = 0 (0.98x)             0.98x
+  [ok] one-sample exponential below nominal at rho_c = 0 (0.86x) 0.86x
+  [ok] one-sample at or below nominal on average for rho_c <= 0.3 0.86x, 0.99x
+  [ok] TTE inflation well below the binary Z-test's (1.85x)     largest TTE 1.30x against binary Z 1.85x
+
+CHECK 3b -- the time scale of the simulations (Section 5.1, Supplement S3, Limitations)
+  [ok] median survival 6.9 weeks                                6.93 weeks
+  [ok] every patient followed for at least 24 weeks             24 weeks (tau = 24)
+  [ok] 1.7% of patients censored                                1.73%
+  [ok] 24-week landmark survival 0.09                           0.0907
+
+CHECK 4 -- the binary rows do not depend on rho_c (table notes)
+  [ok] manuscript binary rows equal across rho_c          0.0463 and 0.0334
+
+CHECK 5 -- the binary reference rows on the 12 phi = 0 scenarios
+  [--] binary Z inflation on the 12 phi = 0 scenarios     1.8535
+  [--] binary binomial inflation on the same 12           1.3368
+
+================================================================================================ 
+Table S4 recomputed: binary rows at nsim = 1,000,000, TTE rows at nsim = 1,000,000.
+================================================================================================ 

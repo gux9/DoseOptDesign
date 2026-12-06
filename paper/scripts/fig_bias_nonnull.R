@@ -129,7 +129,7 @@ for (k in names(q42)) cat(sprintf("  %-24s %.3f  (%.0f%% of the null value)\n",
 # =============================================================================
 
 fig_device(OUT_PDF, width = 4.6, height = 3.2)
-fig_par(mar = c(3.3, 3.8, 0.8, 0.8))
+fig_par(mar = c(3.3, 4.6, 0.8, 0.8))
 xr <- c(0, max(eff[, "z"], -saf[, "z"]))
 yr <- c(0, max(eff[, "bias"], saf[, "bias"]) * 1.05)
 plot(NA, xlim = xr, ylim = yr, axes = FALSE, xlab = "", ylab = "", xaxs = "i")
@@ -147,8 +147,8 @@ text(sh[["z"]], sh[["bias"]], expression(S[H]), pos = 1, offset = 0.6, col = STY
 text(-sl[["z"]], sl[["bias"]], expression(S[L]), pos = 3, offset = 0.6, col = STYLE$ink, cex = 0.9)
 axis(1, at = seq(0, 2, 0.5)); axis(2, at = pretty(yr))
 title(xlab = expression("Standardized true utility difference, " *
-                          group("|", mu[H] - mu[L], "|") / omega),
-      ylab = expression("Bias, " * E * group("[", hat(p)[sel] - p[J], "]")))
+                          group("|", mu[H] - mu[L], "|") / omega))
+title(ylab = expression("Bias, " * E * group("[", hat(p)[sel] - p[J], "]")), line = 2.9)
 legend("topright", bty = "n", cex = 0.85, text.col = STYLE$ink, inset = c(0.01, 0.02),
        legend = c("Dose H better in efficacy", "Dose L better in safety",
                   "lines: formula; points: simulation"),

@@ -1,0 +1,23 @@
+Base-case design: u = (1, 0.6, 0.4, 0), n_1 = 46, lambda_u = 0, nsim = 1,000,000 per point
+
+path         step dmu/omega   formula        MC    MC se      z
+efficacy   0.0000    +0.000   0.03083   0.03081  0.00006   -0.3
+efficacy   0.0250    +0.213   0.02962   0.02968  0.00006   +1.0
+efficacy   0.0500    +0.431   0.02707   0.02736  0.00006   +4.8
+efficacy   0.0750    +0.653   0.02345   0.02377  0.00006   +5.1
+efficacy   0.1000    +0.881   0.01918   0.01964  0.00006   +7.2
+efficacy   0.1500    +1.360   0.01053   0.01096  0.00006   +6.7
+safety     0.0375    -0.212   0.03016   0.02995  0.00006   -3.4
+safety     0.0750    -0.424   0.02823   0.02784  0.00006   -6.3
+safety     0.1125    -0.638   0.02527   0.02479  0.00006   -7.5
+safety     0.1500    -0.853   0.02159   0.02096  0.00007   -9.7
+safety     0.2250    -1.292   0.01362   0.01315  0.00007   -6.9
+
+Section 4.2 values (formula, rounded):
+  null                     0.031  (100% of the null value)
+  half S_H (dp = 0.05)     0.027  (88% of the null value)
+  S_H (dp = 0.10)          0.019  (62% of the null value)
+  half S_L (dq = 0.075)    0.028  (92% of the null value)
+  S_L (dq = 0.15)          0.022  (70% of the null value)
+
+wrote /home/user/DoseOptimizationPaper/figures/fig_bias_nonnull.pdf 

@@ -1,0 +1,45 @@
+Loaded dose_opt_core.R - version 1.1.0 (2026-11-23) 
+Loaded null_case_simulation.R 
+
+Simulating the 24 Table 7 scenarios at 1,000,000 replications each ...
+done in 50.0 s
+
+==================================================================================== 
+SECTION 5.5 BINARY SUMMARY -- recomputed (ms. = manuscript)
+==================================================================================== 
+Metric                                      Z-test    Binomial |      ms. Z    ms. Bin
+------------------------------------------------------------------------------------ 
+Mean observed Type I error                  0.0463      0.0334 |     0.0463     0.0334
+Mean plugin estimate                        0.0512      0.0416 |     0.0512     0.0416
+Mean overestimation (Est - Obs)            +0.0049     +0.0081 |    +0.0049    +0.0081
+Inflation factor (vs alpha = 0.025)          1.85x       1.34x |      1.85x      1.34x
+Plugin conservative rate                       96%        100% |        96%       100%
+Estimator property                     Conservative Conservative | Conservative Conservative
+==================================================================================== 
+
+CHECK 1 -- against Sections 5.5.1 and 5.5.2 of the paper
+  [ok] mean observed Type I error           Z 0.0463 vs 0.0463   Bin 0.0334 vs 0.0334
+  [ok] mean plugin estimate                 Z 0.0512 vs 0.0512   Bin 0.0416 vs 0.0416
+  [ok] mean overestimation                  Z +0.0049 vs +0.0049   Bin +0.0081 vs +0.0081
+  [ok] inflation factor                     Z 1.85 vs 1.85   Bin 1.34 vs 1.34
+  [ok] plugin conservative rate             Z 96% vs 96%   Bin 100% vs 100%
+       Z-test scenarios with the smallest |Est - Obs| (these decide the count):
+         p=0.5 phi=-0.3 n1= 40 : Est - Obs = +0.00010 (MC SE 0.00020)
+         p=0.5 phi=+0.0 n1= 40 : Est - Obs = -0.00018 (MC SE 0.00020)
+         p=0.3 phi=-0.3 n1= 40 : Est - Obs = +0.00027 (MC SE 0.00020)
+         p=0.3 phi=+0.0 n1= 40 : Est - Obs = +0.00038 (MC SE 0.00020)
+
+  Monte Carlo SE of a 24-scenario mean: 0.00004 (Z), 0.00004 (binomial)
+
+CHECK 2 -- the comparative statements of Section 5.5
+  [ok] binomial test has lower inflation than the Z-test 1.34x vs 1.85x
+  [ok] binomial plugin is the more conservative of the two +0.0081 vs +0.0049
+  [ok] both plugins are conservative on average       Z +0.0049, binomial +0.0081
+  [--] scenarios where each plugin exceeds Observed   23 and 24 of 24
+
+CHECK 3 -- the 1.85x of Section 5.5 (24 scenarios) and of Table 8 (12 at phi = 0)
+  [ok] Z-test inflation factor, both 1.85x            1.8518 (24 scenarios) and 1.8535 (12 at phi = 0)
+
+==================================================================================== 
+Section 5.5 binary summary recomputed at nsim = 1,000,000 per scenario.
+==================================================================================== 

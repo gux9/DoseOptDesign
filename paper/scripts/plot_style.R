@@ -34,10 +34,11 @@ tint <- function(col, f) {
 }
 
 #' Open a PDF device for a figure, creating the directory if needed.
-fig_device <- function(path, width, height) {
+#' pointsize is the base font size; cex values are relative to it.
+fig_device <- function(path, width, height, pointsize = 9) {
   dir.create(dirname(path), showWarnings = FALSE, recursive = TRUE)
   grDevices::pdf(path, width = width, height = height, family = "Helvetica",
-                 pointsize = 9, useDingbats = FALSE)
+                 pointsize = pointsize, useDingbats = FALSE)
 }
 
 #' Base-graphics defaults for one panel.
