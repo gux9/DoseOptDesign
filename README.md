@@ -172,8 +172,9 @@ sim <- compare_bias_methods_fast_enhanced_v2(
 DoseOptDesign::run_app()
 ```
 
-The app does not yet offer the interaction `eta`; use the functions above for
-designs with an interaction.
+The app calls the package's functions. Its margin-based mode takes the
+interaction `eta`; it uses the threshold that minimizes the sample size, so to
+fix `lambda_u` in advance use the functions above.
 
 ## Key Functions
 
