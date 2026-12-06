@@ -73,8 +73,8 @@ compare_bias_methods_fast_enhanced_v2 <- function(
   if (!all(c(Alpha, Alpha_tte) > 0 & c(Alpha, Alpha_tte) < 1)) {
     stop("Alpha and Alpha_tte must be between 0 and 1")
   }
-  if (lambda_u < 0) {
-    stop("lambda_u must be non-negative")
+  if (!is.numeric(lambda_u) || length(lambda_u) != 1 || !is.finite(lambda_u)) {
+    stop("lambda_u must be a finite number")
   }
   if (nSim <= 0) {
     stop("nSim must be positive")

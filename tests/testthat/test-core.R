@@ -179,13 +179,25 @@ test_that("ROSE approximate design also reports attained PCS", {
   expect_equal(rose$PCS_H_exact, 0.812, tolerance = 1e-3)
 })
 
-test_that("calc_attained_pcs rejects a lattice that cannot represent u", {
+test_that("calc_attained_pcs rejects scores that no lattice can represent", {
   pi0 <- calc_pi(0.3, 0.5, 0)
   expect_warning(
     res <- calc_attained_pcs(pi0, pi0, pi0, pi0,
-                             u = c(1, 1/3, 2/3, 0), n = 20,
+                             u = c(1, 1 / sqrt(2), 0.3, 0), n = 20,
                              lambda_u = 0, den = 10),
     "not integral"
   )
   expect_true(is.na(res$PCS_L))
+})
+
+test_that("calc_attained_pcs finds a lattice for scores that need one", {
+  # u = (1, 1/3, 2/3, 0) is exact on den = 3; the PCS does not depend on den
+  pi1 <- calc_pi(0.3, 0.5, 0); pi2 <- calc_pi(0.3, 0.35, 0)
+  pi3 <- calc_pi(0.2, 0.5, 0)
+  a <- calc_attained_pcs(pi1, pi2, pi3, pi1, u = c(1, 1/3, 2/3, 0), n = 20,
+                         lambda_u = 0, den = 10)
+  b <- calc_attained_pcs(pi1, pi2, pi3, pi1, u = c(1, 1/3, 2/3, 0), n = 20,
+                         lambda_u = 0, den = 3)
+  expect_equal(a, b)
+  expect_true(a$PCS_L > 0 && a$PCS_L < 1)
 })

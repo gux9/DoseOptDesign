@@ -42,7 +42,7 @@
 #' # Negative correlation (response tends to accompany AE)
 #' joint_probs(p = 0.4, q = 0.8, phi = -0.3)
 #'
-#' @export
+#' @noRd
 joint_probs <- function(p, q, phi = 0) {
   if (!is.numeric(p) || length(p) != 1 || p <= 0 || p >= 1)
     stop("'p' must be a single numeric value in (0, 1).")
@@ -88,12 +88,12 @@ joint_probs <- function(p, q, phi = 0) {
 #' @details
 #' The joint probability \eqn{\pi_1 = \Pr(X=1, Y=1)} must satisfy
 #' \eqn{\max(0, p+q-1) \le \pi_1 \le \min(p, q)}, which translates to
-#' bounds on \eqn{\phi} via the formula in \code{\link{joint_probs}}.
+#' bounds on \eqn{\phi} via the formula in \code{\link{calc_pi}}.
 #'
 #' @references
 #' Gu X, Xu C, Xu L, Yuan Y (2025). Equation (5).
 #'
-#' @seealso \code{\link{joint_probs}}
+#' @seealso \code{\link{calc_pi}}
 #'
 #' @examples
 #' phi_bounds(p = 0.4, q = 0.8)
@@ -159,7 +159,7 @@ phi_bounds <- function(p, q) {
 #' # Equal margins
 #' utility_scores_from_margins(delta = 0.15, d = 0.15)
 #'
-#' @export
+#' @noRd
 utility_scores_from_margins <- function(delta, d) {
   if (!is.numeric(delta) || length(delta) != 1 || delta <= 0)
     stop("'delta' must be a positive numeric scalar.")
@@ -180,7 +180,7 @@ utility_scores_from_margins <- function(delta, d) {
 #' of the per-patient utility score \eqn{U = \mathbf{u}^T \mathbf{W}}.
 #'
 #' @param pi Numeric vector of length 4. Joint outcome probabilities
-#'   \eqn{(\pi_1, \pi_2, \pi_3, \pi_4)} summing to 1; see \code{\link{joint_probs}}.
+#'   \eqn{(\pi_1, \pi_2, \pi_3, \pi_4)} summing to 1; see \code{\link{calc_pi}}.
 #' @param u Numeric vector of length 4. Utility scores satisfying
 #'   \eqn{u_1 \ge u_2 \ge u_3 \ge u_4 \ge 0}.
 #'
@@ -201,14 +201,14 @@ utility_scores_from_margins <- function(delta, d) {
 #' @references
 #' Gu X, Xu C, Xu L, Yuan Y (2025). Equation (6).
 #'
-#' @seealso \code{\link{joint_probs}}, \code{\link{utility_scores_from_margins}}
+#' @seealso \code{\link{calc_pi}}, \code{\link{utility_scores_from_margins}}
 #'
 #' @examples
 #' pi_vec <- joint_probs(p = 0.4, q = 0.8, phi = 0)
 #' u_vec  <- utility_scores_from_margins(delta = 0.10, d = 0.15)
 #' utility_moments(pi_vec, u_vec)
 #'
-#' @export
+#' @noRd
 utility_moments <- function(pi, u) {
   if (!is.numeric(pi) || length(pi) != 4)
     stop("'pi' must be a numeric vector of length 4.")
@@ -252,7 +252,7 @@ utility_moments <- function(pi, u) {
 #' @references
 #' Gu X, Xu C, Xu L, Yuan Y (2025). Equation (3).
 #'
-#' @seealso \code{\link{phi_bounds}}, \code{\link{joint_probs}}
+#' @seealso \code{\link{phi_bounds}}, \code{\link{calc_pi}}
 #'
 #' @examples
 #' # From a prior trial with 100 patients

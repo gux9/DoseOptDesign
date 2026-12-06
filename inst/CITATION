@@ -1,12 +1,20 @@
 citHeader("To cite DoseOptDesign in publications, please use:")
 
-@misc{gu2025utility,
-  title={A Utility Score Framework for Dose Optimization Studies with Binary 
-         Efficacy-Safety Endpoints: Sample Size Determination and Bias Characterization},
-  author={Gu, Xuemin and Xu, Cong and Xu, Lei and Yuan, Ying},
-  year={2025},
-  eprint={2603.15884},
-  archivePrefix={arXiv},
-  primaryClass={stat.ME},
-  url={https://arxiv.org/abs/2603.15884}
-}
+bibentry(
+  bibtype = "Misc",
+  key = "gu2026utility",
+  title = paste("A Utility Score Framework for Dose Optimization Studies with",
+                "Binary Efficacy-Safety Endpoints: Sample Size Determination",
+                "and Bias Characterization"),
+  author = c(person("Xuemin", "Gu"), person("Cong", "Xu"),
+             person("Lei", "Xu"), person("Ying", "Yuan")),
+  year = "2026",
+  eprint = "2603.15884",
+  archivePrefix = "arXiv",
+  primaryClass = "stat.ME",
+  url = "https://arxiv.org/abs/2603.15884",
+  textVersion = paste(
+    "Gu X, Xu C, Xu L, Yuan Y (2026). A Utility Score Framework for Dose",
+    "Optimization Studies with Binary Efficacy-Safety Endpoints: Sample Size",
+    "Determination and Bias Characterization. arXiv:2603.15884.")
+)

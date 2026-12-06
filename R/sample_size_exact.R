@@ -64,16 +64,16 @@ compute_pmf_S <- function(pi, u_int, n) {
 compute_pmf_diff_nested <- function(pmf_L, pmf_H, max_S) {
   pmf_diff <- rep(0, 2 * max_S + 1)
   offset <- max_S + 1  # Index for d=0
-  
-  for (s_L in 0:max_S) {
-    if (pmf_L[s_L + 1] == 0) next
-    for (s_H in 0:max_S) {
-      if (pmf_H[s_H + 1] == 0) next
-      d <- s_H - s_L
-      pmf_diff[d + offset] <- pmf_diff[d + offset] + pmf_L[s_L + 1] * pmf_H[s_H + 1]
-    }
+
+  # For each value s_L of S_L, add P(S_L = s_L) * P(S_H = s_H) at
+  # d = s_H - s_L for all s_H at once. The terms are added in the same order
+  # as a double loop over s_L and s_H, so the result is identical.
+  pos_H <- (0:max_S) + offset
+  for (s_L in which(pmf_L[seq_len(max_S + 1)] != 0) - 1) {
+    idx <- pos_H - s_L
+    pmf_diff[idx] <- pmf_diff[idx] + pmf_L[s_L + 1] * pmf_H[seq_len(max_S + 1)]
   }
-  
+
   pmf_diff
 }
 
@@ -127,8 +127,8 @@ compute_pmf_diff_fft <- function(pmf_L, pmf_H, max_S) {
 #' Computes the probability mass function of the difference between two 
 #' discrete random variables S_H and S_L, given their PMFs.
 #'
-#' @param pmf_L Numeric vector. PMF of S_L where pmf_L[k] = P(S_L = k-1).
-#' @param pmf_H Numeric vector. PMF of S_H where pmf_H[k] = P(S_H = k-1).
+#' @param pmf_L Numeric vector. PMF of S_L, element k is P(S_L = k-1).
+#' @param pmf_H Numeric vector. PMF of S_H, element k is P(S_H = k-1).
 #' @param max_S Integer, optional. Maximum value for S_L and S_H.
 #'   If NULL, inferred as length(pmf_L) - 1. Default: NULL.
 #' @param method Character. Computation method: "nested" (exact, recommended) 
@@ -221,6 +221,29 @@ compute_pmf_diff_unified <- function(pmf_L, pmf_H,
   pmf_diff
 }
 
+# CDF of the lattice difference D = S_H - S_L on -max_S .. max_S, where
+# max_S = n * max(u_int). The PMFs are computed on the lattice divided by the
+# greatest common divisor g of the nonzero scores, where D takes every value,
+# and mapped back with P(D <= k) = P(D / g <= floor(k / g)). The full lattice
+# holds only zeros between multiples of g, so the result is the same as on the
+# full lattice, at a fraction of the cost.
+.cdf_diff <- function(pi_L, pi_H, u_int, n, method = "nested") {
+  pos <- u_int[u_int > 0]
+  g <- if (length(pos)) Reduce(function(a, b) {
+    while (b != 0) { r <- a %% b; a <- b; b <- r }
+    a
+  }, pos) else 1
+  u_red <- u_int %/% g
+  max_S_red <- n * max(u_red)
+  pmf_d <- compute_pmf_diff_unified(compute_pmf_S(pi_L, u_red, n),
+                                    compute_pmf_S(pi_H, u_red, n),
+                                    max_S = max_S_red, method = method,
+                                    validate = FALSE)
+  cdf_red <- cumsum(pmf_d)
+  max_S <- n * max(u_int)
+  cdf_red[seq.int(-max_S, max_S) %/% g + max_S_red + 1]
+}
+
 #' Calculate Exact Sample Size for Utility-Based Design
 #'
 #' Determines sample size using exact multinomial distribution calculations
@@ -236,41 +259,56 @@ compute_pmf_diff_unified <- function(pmf_L, pmf_H,
 #' @param d Safety margin (Mode 1).
 #' @param alpha_L Target PCS under scenario L. Default: 0.8.
 #' @param alpha_H Target PCS under scenario H. Default: 0.8.
-#' @param u Utility scores (4-element vector).
+#' @param u Utility scores (4-element vector). If NULL, calculated from
+#'   r = delta/d and `eta` by [calc_utility()].
 #' @param max_n Maximum sample size to search. Default: 500.
-#' @param buffer Search buffer around approximate n. Default: 10.
-#' @param den Denominator for integer scaling. Default: 10.
+#' @param buffer Optional. If given, the search starts at
+#'   `max(n_min, n_approx - buffer)`, where `n_approx` is the normal
+#'   approximation. Because the PCS is not monotone in n on the lattice, such a
+#'   start can miss a smaller n; the default NULL searches from `n_min`.
+#' @param den Denominator for integer scaling. Default: 10. If `u * den` is
+#'   not integral, 100, 1000, 10000 and then 1, 2, ..., 1000 are tried in turn.
 #' @param diff_method PMF difference method: "nested" or "fft". Default: "nested".
 #' @param verbose Print progress messages. Default: FALSE.
+#' @param eta Interaction between efficacy and safety, eta = 1 - (u2 + u3).
+#'   Default 0 (additive independence). Used only when `u` is NULL.
+#' @param lambda_u Selection threshold. If NULL (default), the search returns
+#'   the smallest n at which some threshold meets both targets, and the
+#'   midpoint of the feasible thresholds; with an interaction it can be
+#'   negative. If a number, the threshold is fixed, and the search returns the
+#'   smallest n at which it meets both targets. `lambda_u = 0` gives a design
+#'   in which a tie selects Dose L.
+#' @param n_min Smallest sample size searched. Default: 2.
 #'
 #' @return A list containing exact design parameters.
 #'
 #' @details
 #' Uses dynamic programming to compute exact PMFs of utility scores
-#' under multinomial sampling, then searches for minimal n satisfying
-#' PCS constraints.
+#' under multinomial sampling, then searches upward from `n_min` for the
+#' minimal n satisfying the PCS constraints (Section 3.4 of the paper). A
+#' difference equal to the threshold selects Dose L.
 #'
 #' **Special case**: For ROSE designs (u = c(1,1,0,0)), automatically
 #' sets den=1 to preserve integer structure.
 #'
 #' @examples
 #' \dontrun{
-#' # ROSE design with exact calculation
-#' rose_exact <- calc_sample_size_exact(
-#'   pL = 0.3, qL = 0.575, 
-#'   delta = 0.10, d = 0.15,
-#'   phi = 0, u = c(1, 1, 0, 0),
-#'   alpha_L = 0.7, alpha_H = 0.7,
-#'   den = 1
-#' )
-#'
-#' # Utility-based design with exact calculation
-#' util_exact <- calc_sample_size_exact(
-#'   pL = 0.3, qL = 0.575,
+#' # Utility-based design with exact calculation (n = 46)
+#' util_exact <- calc_sample_size_utility_exact(
+#'   pL = 0.3, qL = 0.5,
 #'   delta = 0.10, d = 0.15,
 #'   phi = 0,
-#'   alpha_L = 0.7, alpha_H = 0.7,
-#'   den = 10
+#'   alpha_L = 0.8, alpha_H = 0.8
+#' )
+#'
+#' # With an interaction eta = 0.2 (n = 44), and with the threshold fixed at
+#' # 0 (n = 45)
+#' calc_sample_size_utility_exact(
+#'   pL = 0.3, qL = 0.5, delta = 0.10, d = 0.15, phi = 0, eta = 0.2
+#' )
+#' calc_sample_size_utility_exact(
+#'   pL = 0.3, qL = 0.5, delta = 0.10, d = 0.15, phi = 0, eta = 0.2,
+#'   lambda_u = 0
 #' )
 #' }
 #'
@@ -286,15 +324,32 @@ calc_sample_size_utility_exact <- function(
     alpha_L = 0.8, alpha_H = 0.8,
     u = NULL,
     max_n = 500,
-    buffer = 10,
+    buffer = NULL,
     den = 10,
     diff_method = c("nested", "fft"),
-    verbose = FALSE
+    verbose = FALSE,
+    eta = 0,
+    lambda_u = NULL,
+    n_min = 2
 ) {
   
   diff_method <- match.arg(diff_method)
   
   # Input validation
+  if (!is.numeric(eta) || length(eta) != 1 || !is.finite(eta)) {
+    stop("eta must be a finite number")
+  }
+  if (!is.null(u) && eta != 0) {
+    stop("Give either u or eta, not both: eta enters only through the ",
+         "utility scores calculated when u is NULL.")
+  }
+  if (!is.null(lambda_u) &&
+      (!is.numeric(lambda_u) || length(lambda_u) != 1 || !is.finite(lambda_u))) {
+    stop("lambda_u must be NULL or a finite number")
+  }
+  if (!is.numeric(n_min) || length(n_min) != 1 || n_min < 1) {
+    stop("n_min must be a positive integer")
+  }
   if (!is.numeric(phi) || phi < -1 || phi > 1) {
     stop("phi must be between -1 and 1")
   }
@@ -374,7 +429,7 @@ calc_sample_size_utility_exact <- function(
     if (is.null(u)) {
       if (d == 0) stop("d cannot be zero for automatic utility calculation")
       r <- delta / d
-      u <- calc_utility(r)
+      u <- calc_utility(r, eta)
     }
   }
   
@@ -422,7 +477,7 @@ calc_sample_size_utility_exact <- function(
         stop("d cannot be zero for automatic utility calculation")
       }
       r <- delta_calculated / d_calculated
-      u <- calc_utility(r)
+      u <- calc_utility(r, eta)
     }
   }
   
@@ -491,7 +546,14 @@ calc_sample_size_utility_exact <- function(
   
   if (delta_mu_L >= 0) warning("Scenario L: high dose not inferior")
   if (delta_mu_H <= 0) warning("Scenario H: high dose not superior")
-  if (delta_mu_H - delta_mu_L <= 0) stop("Utility difference not positive")  
+  if (delta_mu_H - delta_mu_L <= 0) stop("Utility difference not positive")
+  if (!is.null(lambda_u) &&
+      (lambda_u <= delta_mu_L || lambda_u >= delta_mu_H)) {
+    stop(sprintf(paste0("lambda_u = %g must lie strictly between the mean ",
+                        "utility differences of Scenario L (%.4f) and ",
+                        "Scenario H (%.4f)."),
+                 lambda_u, delta_mu_L, delta_mu_H))
+  }
   # Approximate starting point
   if (verbose) cat("Step 1: approximate n ...\n")
   zL <- qnorm(alpha_L)
@@ -499,7 +561,14 @@ calc_sample_size_utility_exact <- function(
   n_cont <- ((zL * sqrt(v_L) - zH * sqrt(v_H)) / (delta_mu_H - delta_mu_L))^2
   n_approx <- ceiling(n_cont)
   lambda_approx <- delta_mu_H + zH * sqrt(v_H / n_approx)
-  min_search <- max(5, n_approx - buffer)
+  # PCS is not monotone in n on the lattice, so the search starts at n_min
+  # rather than just below the approximate n.
+  min_search <- as.integer(n_min)
+  if (!is.null(buffer)) min_search <- max(min_search, n_approx - buffer)
+  if (min_search > max_n) {
+    stop(sprintf("The search range [%d, %d] is empty. Increase max_n.",
+                 min_search, max_n))
+  }
   
   if (verbose) {
     cat(sprintf("  approx n = %d, lambda = %.6f\n", n_approx, lambda_approx))
@@ -509,6 +578,16 @@ calc_sample_size_utility_exact <- function(
   
   # Special case: ROSE design
   if (sum(u == c(1, 1, 0, 0)) == 4) den <- 1
+  
+  # The scores must lie on an integer lattice; (1, 0.48, 0.32, 0), from an
+  # interaction, needs den = 100.
+  den_used <- .lattice_den(u, den)
+  if (is.na(den_used)) {
+    stop("u * den is not integral for any den up to 1000, so the exact ",
+         "calculation cannot use an integer lattice. Round the utility scores, ",
+         "e.g. u = round(u, 2).")
+  }
+  den <- den_used
   
   u_int <- round(u * den)
   found <- FALSE
@@ -522,41 +601,47 @@ calc_sample_size_utility_exact <- function(
     
     max_S <- n * max(u_int)
     
-    # Compute PMFs
-    pmf_L_SL <- compute_pmf_S(pi_L_SL, u_int, n)
-    pmf_H_SL <- compute_pmf_S(pi_H_SL, u_int, n)
-    pmf_L_SH <- compute_pmf_S(pi_L_SH, u_int, n)
-    pmf_H_SH <- compute_pmf_S(pi_H_SH, u_int, n)
-    
-    # Compute differences
-    pmf_diff_SL <- compute_pmf_diff_unified(pmf_L_SL, pmf_H_SL,
-                                            max_S = max_S,
-                                            method = diff_method,
-                                            validate = FALSE)
-    pmf_diff_SH <- compute_pmf_diff_unified(pmf_L_SH, pmf_H_SH,
-                                            max_S = max_S,
-                                            method = diff_method,
-                                            validate = FALSE)
-    
-    cdf_SL <- cumsum(pmf_diff_SL)
-    cdf_SH <- cumsum(pmf_diff_SH)
+    # Exact CDFs of the difference S_H - S_L under each scenario
+    cdf_SL <- .cdf_diff(pi_L_SL, pi_H_SL, u_int, n, method = diff_method)
+    cdf_SH <- .cdf_diff(pi_L_SH, pi_H_SH, u_int, n, method = diff_method)
     offset <- max_S + 1
     
-    # Find quantiles
-    q_SL_int <- min(which(cdf_SL >= alpha_L)) - offset
-    q_SH_int <- max(which(cdf_SH <= 1 - alpha_H)) - offset
+    if (is.null(lambda_u)) {
+      # Feasible integer cut points c satisfy P(D <= c | S_L) >= alpha_L and
+      # P(D > c | S_H) >= alpha_H; they form the interval [q_SL_int, q_SH_int].
+      ok_L <- which(cdf_SL >= alpha_L)
+      ok_H <- which(cdf_SH <= 1 - alpha_H)
+      if (length(ok_L) == 0 || length(ok_H) == 0) next
+      q_SL_int <- min(ok_L) - offset
+      q_SH_int <- max(ok_H) - offset
+      feasible <- q_SL_int <= q_SH_int
+      if (feasible) lambda_int <- round((q_SL_int + q_SH_int) / 2)
+    } else {
+      # Fixed threshold: Dose H is selected when D > lambda_u * den * n.
+      lambda_int <- floor(lambda_u * den * n + 1e-9)
+      lambda_int <- min(max(lambda_int, -max_S - 1), max_S)
+      pcs_L_n <- if (lambda_int < -max_S) 0 else cdf_SL[lambda_int + offset]
+      pcs_H_n <- if (lambda_int < -max_S) 1 else 1 - cdf_SH[lambda_int + offset]
+      feasible <- pcs_L_n >= alpha_L && pcs_H_n >= alpha_H
+    }
     
-    if (q_SL_int <= q_SH_int) {
+    if (feasible) {
       found <- TRUE
       n_final <- n
-      lambda_int <- round((q_SL_int + q_SH_int) / 2)
-      lambda_u <- lambda_int / (den * n)
-      
-      pcs_L <- cdf_SL[lambda_int + offset]
-      pcs_H <- 1 - cdf_SH[lambda_int + offset]
+      if (is.null(lambda_u)) {
+        threshold <- "searched"
+        lambda_out <- lambda_int / (den * n)
+        pcs_L <- cdf_SL[lambda_int + offset]
+        pcs_H <- 1 - cdf_SH[lambda_int + offset]
+      } else {
+        threshold <- "fixed"
+        lambda_out <- lambda_u
+        pcs_L <- pcs_L_n
+        pcs_H <- pcs_H_n
+      }
       
       if (verbose) {
-        cat(sprintf("  SOLUTION: n = %d, lambda = %.6f\n", n, lambda_u))
+        cat(sprintf("  SOLUTION: n = %d, lambda = %.6f\n", n, lambda_out))
         cat(sprintf("    PCS_L = %.4f (target %.2f)\n", pcs_L, alpha_L))
         cat(sprintf("    PCS_H = %.4f (target %.2f)\n", pcs_H, alpha_H))
       }
@@ -570,9 +655,10 @@ calc_sample_size_utility_exact <- function(
   
   result <- list(
     n = n_final,
-    lambda_u = lambda_u,
-    PCS_L = pcs_L,
-    PCS_H = pcs_H,
+    lambda_u = lambda_out,
+    threshold = threshold,
+    PCS_L = unname(pcs_L),
+    PCS_H = unname(pcs_H),
     scenario_L = list(
       delta_mu = delta_mu_L, v = v_L,
       pL = pL_L, qL = qL_L, pH = pH_L, qH = qH_L,
@@ -585,16 +671,18 @@ calc_sample_size_utility_exact <- function(
     ),
     utility = u,
     r = r,
+    eta = if (is.na(r)) u[1] - u[2] - u[3] + u[4] else eta,
     delta = delta_calculated,
     d = d_calculated,
     method = sprintf("exact_%s", diff_method),
     inputs = list(
-      mode = mode_name, phi = phi,
+      mode = mode_name, phi = phi, eta = eta,
+      lambda_u = lambda_u,
       alpha_L = alpha_L, alpha_H = alpha_H,
       pL = pL, qL = qL, delta = delta, d = d,
       pL_L = pL_L, qL_L = qL_L, pH_L = pH_L, qH_L = qH_L,
       pL_H = pL_H, qL_H = qL_H, pH_H = pH_H, qH_H = qH_H,
-      max_n = max_n, buffer = buffer, den = den,
+      max_n = max_n, n_min = n_min, buffer = buffer, den = den,
       diff_method = diff_method
     ),
     search_info = list(
