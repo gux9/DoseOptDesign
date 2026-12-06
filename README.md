@@ -37,6 +37,9 @@ If you use this package in your research, please cite:
 - **Function help**: `?calc_sample_size_utility_exact`, `?calc_utility`, `?calc_analytical_bias`
 - **Package overview**: `?DoseOptDesign`
 - **arXiv manuscript**: https://arxiv.org/abs/2603.15884
+- **Reproducing the paper**: the [`paper`](paper) folder holds the base-R
+  scripts that produce every table and figure of the paper, with the output of
+  a full run. It is not part of the installed package.
 
 ## Installation
 
